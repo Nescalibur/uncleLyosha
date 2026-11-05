@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dyadya Lesha product record",
+  "type": "object",
+  "required": ["id", "slug", "title", "category", "shortDescription", "availability", "updatedAt", "published"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "brand": {"type": "string"},
+    "model": {"type": "string"},
+    "sku": {"type": "string"},
+    "shortDescription": {"type": "string"},
+    "description": {"type": "string"},
+    "images": {"type": "array", "items": {"type": "string"}},
+    "price": {"type": ["number", "null"], "minimum": 0},
+    "currency": {"type": "string", "default": "RUB"},
+    "availability": {"enum": ["in_stock", "on_order", "out_of_stock", "unknown"]},
+    "attributes": {"type": "object"},
+    "documents": {"type": "array", "items": {"type": "object"}},
+    "compatibleWith": {"type": "array", "items": {"type": "string"}},
+    "updatedAt": {"type": "string", "format": "date"},
+    "published": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}
