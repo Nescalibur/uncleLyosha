@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2622">
+  <meta name="description" content="Дядя Лёша — B2B-подбор скоб, гвоздей, штифтов и пневмоинструмента. Поиск по артикулу и запрос по списку без потери неизвестных позиций.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Дядя Лёша — крепёж и пневмоинструмент для производства</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="announcement">
+    <div class="wrap announcement__inner">
+      <span class="announcement__label"><i aria-hidden="true"></i> B2B · Москва</span>
+      <span>Подбор расходников, инструмента и комплектующих</span>
+      <span class="announcement__right">Доставка по России — условия уточняются по позиции</span>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="wrap header__main">
+      <a class="brand" href="#top" aria-label="Дядя Лёша — главная">
+        <span class="brand__symbol" aria-hidden="true"><b>Д</b><b>Л</b></span>
+        <span class="brand__name"><strong>Дядя Лёша</strong><small>КРЕПЁЖ · ПНЕВМОИНСТРУМЕНТ</small></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#quick-order">Запрос по списку</a>
+        <a href="#compatibility">Совместимость</a>
+        <a href="#airt">AirT</a>
+        <a href="#service">Ремонт</a>
+      </nav>
+      <div class="header__actions">
+        <button class="button button--small button--outline compare-open" id="compare-open" type="button" aria-label="Сравнение товаров: 0">Сравнение <span id="compare-count">0</span></button>
+        <button class="button button--small button--outline" type="button" data-scroll="quick-order">Подготовить список <span aria-hidden="true">↗</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <a href="#catalog">Каталог</a>
+      <a href="#quick-order">Запрос по списку</a>
+      <a href="#catalog" id="mobile-compare-link">Сравнение товаров</a>
+      <a href="#compatibility">Совместимость</a>
+      <a href="#airt">AirT</a>
+      <a href="#service">Ремонт</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-dark">
+      <div class="hero__grid wrap">
+        <div class="hero__copy">
+          <div class="eyebrow eyebrow--light"><span>01</span> СНАБЖЕНИЕ ПРОИЗВОДСТВА</div>
+          <h1>Нужный крепёж.<br><em>Без угадывания.</em></h1>
+          <p class="hero__lead">Скобы, гвозди, штифты и пневмоинструмент. Проверьте артикул, серию или модель инструмента; соберите список построчно, не теряя неизвестные позиции и повторы.</p>
+          <div class="hero__actions">
+            <a class="button button--accent" href="#quick-order">Собрать список <span aria-hidden="true">↗</span></a>
+            <a class="button button--ghost" href="#catalog">Перейти в каталог <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero__facts">
+            <div><b>01</b><span>По артикулу<br>или серии</span></div>
+            <div><b>02</b><span>Сверка<br>совместимости</span></div>
+            <div><b>03</b><span>Список<br>без потери строк</span></div>
+          </div>
+        </div>
+        <div class="hero__visual" aria-label="Принцип обработки списка позиций" role="img">
+          <div class="visual-head"><span>DL / LIST CHECK</span><span>ПРИНЦИП РАБОТЫ</span></div>
+          <div class="visual-gridline" aria-hidden="true"></div>
+          <div class="visual-sheet">
+            <div class="sheet-title"><span>СТРОКА ЗАПРОСА</span><span>СТАТУС</span></div>
+            <div class="sheet-row"><span class="sheet-no">01</span><span class="sheet-code">АРТИКУЛ ИЗ ВАШЕГО СПИСКА</span><span class="sheet-status status-outline">ПРОВЕРКА</span></div>
+            <div class="sheet-row"><span class="sheet-no">02</span><span class="sheet-code">НЕИЗВЕСТНЫЙ КОД</span><span class="sheet-status status-outline">СОХРАНЁН</span></div>
+            <div class="sheet-row"><span class="sheet-no">03</span><span class="sheet-code">ПОВТОРНАЯ ПОЗИЦИЯ</span><span class="sheet-status status-outline">НЕ УДАЛЁН</span></div>
+            <div class="sheet-foot"><span>ИСХОДНАЯ СТРОКА ОСТАЁТСЯ В ЗАПРОСЕ</span><b>→</b></div>
+          </div>
+          <div class="visual-index"><b>02 / 04</b><span>ТЕХНИЧЕСКИЙ ПОДХОД<br>ВМЕСТО КАТАЛОГА-ВИТРИНЫ</span></div>
+          <div class="visual-mark" aria-hidden="true">DL—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-bar" aria-label="Быстрые действия">
+      <div class="wrap quick-bar__inner">
+        <p><span class="signal"></span> ИЩЕТЕ ПОЗИЦИЮ?</p>
+        <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Артикул, тип скобы, модель инструмента" autocomplete="off" aria-label="Поиск по каталогу"></label>
+        <button class="button button--dark button--small" id="search-submit" type="button">Найти <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="wrap search-results" id="search-results" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span>02</span> КАТАЛОГ</div>
+            <h2>Расходники и инструмент<br>для рабочих процессов.</h2>
+          </div>
+          <p class="section-heading__note">Каталог пополняется только после сверки артикула, параметров и источника данных. Пустое поле не означает нулевое значение, а похожий товар — совместимый.</p>
+        </div>
+
+        <div class="category-layout">
+          <div class="category-feature category-feature--primary" data-category="upholstery-staples">
+            <span class="category-number">01 / ПРИОРИТЕТ</span>
+            <div class="category-glyph" aria-hidden="true">⌁</div>
+            <h3>Обивочные<br>скобы</h3>
+            <p>Тип и серия, ширина спинки, длина ножки, сечение проволоки и фасовка — только по подтверждённым данным.</p>
+            <button type="button" class="text-action" data-category-filter="upholstery-staples">Смотреть позиции <span>↗</span></button>
+          </div>
+          <div class="category-feature category-feature--primary" data-category="framing-staples">
+            <span class="category-number">02 / ПРИОРИТЕТ</span>
+            <div class="category-glyph" aria-hidden="true">╱</div>
+            <h3>Каркасные<br>скобы</h3>
+            <p>Подбор по серии, геометрии крепежа и точной модели степлера.</p>
+            <button type="button" class="text-action" data-category-filter="framing-staples">Смотреть позиции <span>↗</span></button>
+          </div>
+          <div class="category-feature category-feature--primary" data-category="nails-pins">
+            <span class="category-number">03 / ПРИОРИТЕТ</span>
+            <div class="category-glyph" aria-hidden="true">╱╱</div>
+            <h3>Гвозди, штифты<br>и шпильки</h3>
+            <p>Размеры, тип головки, покрытие и совместимость — без заполнения по аналогии.</p>
+            <button type="button" class="text-action" data-category-filter="nails-pins">Смотреть позиции <span>↗</span></button>
+          </div>
+          <div class="category-feature category-feature--secondary" data-category="pneumatic-staplers">
+            <span class="category-number">04</span><h3>Пневмостеплеры</h3><p>Инструмент для обивочных и каркасных операций.</p>
+            <button type="button" class="text-action" data-category-filter="pneumatic-staplers">В каталог <span>↗</span></button>
+          </div>
+          <div class="category-feature category-feature--secondary" data-category="pneumatic-nailers">
+            <span class="category-number">05</span><h3>Пневмонейлеры</h3><p>Гвоздезабиватели и инструмент под штифты/шпильки.</p>
+            <button type="button" class="text-action" data-category-filter="pneumatic-nailers">В каталог <span>↗</span></button>
+          </div>
+          <div class="category-feature category-feature--secondary" data-category="parts-kits">
+            <span class="category-number">06</span><h3>Запчасти и ремкомплекты</h3><p>Для отдельных моделей после проверки по схеме и образцу.</p>
+            <button type="button" class="text-action" data-category-filter="parts-kits">Запросить подбор <span>↗</span></button>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div><span class="eyebrow"><span>02.1</span> СПИСОК ПОЗИЦИЙ</span><h3>Товары каталога</h3><p id="catalog-count" aria-live="polite">Каталог ожидает проверенную выгрузку.</p></div>
+          <div class="catalog-controls"><label class="control-field">Категория<select id="category-select"><option value="all">Все категории</option><option value="upholstery-staples">Обивочные скобы</option><option value="framing-staples">Каркасные скобы</option><option value="nails-pins">Гвозди, штифты, шпильки</option><option value="pneumatic-staplers">Пневмостеплеры</option><option value="pneumatic-nailers">Пневмонейлеры</option><option value="parts-kits">Запчасти и ремкомплекты</option></select></label><label class="control-field">Сортировка<select id="sort-select"><option value="relevance">По релевантности</option><option value="title">По названию</option><option value="price-asc">Цена: по возрастанию</option><option value="price-desc">Цена: по убыванию</option></select></label></div>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <div class="catalog-empty"><div class="empty-index">CATALOG / 000</div><h3>Проверенные карточки ещё не загружены.</h3><p>Сейчас здесь нет демонстрационных товаров и выдуманных цен. После получения выгрузки каталог будет заполнен реальными позициями с источниками и статусами проверки.</p><a href="#quick-order" class="text-action">Запросить товар по артикулу <span>↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section section-dark" id="quick-order">
+      <div class="wrap order__grid">
+        <div class="order__intro">
+          <div class="eyebrow eyebrow--light"><span>03</span> БЫСТРЫЙ ЗАПРОС</div>
+          <h2>Вставьте список.<br><em>Остальное разберём.</em></h2>
+          <p>Скопируйте диапазон из Excel или вставьте артикулы по одному. Система сохранит исходную строку, количество, повторы и позиции, которых пока нет в каталоге.</p>
+          <div class="order-principles">
+            <div><b>01</b><span>Неизвестный артикул не заменяется похожим.</span></div>
+            <div><b>02</b><span>Повторные строки не удаляются автоматически.</span></div>
+            <div><b>03</b><span>Запрос можно сформировать даже с непроверенными позициями.</span></div>
+          </div>
+        </div>
+        <div class="order-workspace">
+          <div class="workspace-top"><span>DL / QUICK REQUEST</span><span class="workspace-state"><i></i> РАЗБОР СПИСКА</span></div>
+          <label class="list-label" for="bulk-input">СПИСОК ПОЗИЦИЙ</label>
+          <textarea id="bulk-input" rows="7" spellcheck="false" placeholder="Вставьте строки из Excel: артикул  [Tab]  количество&#10;Можно вставить строки с комментариями и повторами."></textarea>
+          <div class="workspace-tools"><span>Разделители: табуляция, запятая, точка с запятой, вертикальная черта или пробелы.</span><button type="button" id="parse-button" class="button button--accent button--small">Разобрать список <span>↗</span></button></div>
+          <div class="parse-summary" id="parse-summary" hidden aria-live="polite">
+            <div><b id="count-total">0</b><span>строк</span></div>
+            <div><b id="count-exact">0</b><span>точных совпадений</span></div>
+            <div><b id="count-review">0</b><span>на проверке</span></div>
+            <div><b id="count-unknown">0</b><span>не найдено</span></div>
+            <div><b id="count-duplicates">0</b><span>повторов</span></div>
+          </div>
+          <div class="parsed-table-wrap" id="parsed-table-wrap" hidden>
+            <div class="parsed-table-head"><span>ИСХОДНАЯ ПОЗИЦИЯ / РЕДАКТИРУЕМАЯ</span><span>СТАТУС</span></div>
+            <div id="parsed-rows" class="parsed-rows"></div>
+          </div>
+          <div class="contact-fields" id="draft-fields">
+            <label>Организация / имя <input id="customer-name" type="text" autocomplete="organization" placeholder="Необязательно для локального черновика"></label>
+            <label>Контакт для ответа <input id="customer-contact" type="text" autocomplete="email" placeholder="Необязательно для локального черновика"></label>
+            <label>Комментарий <input id="customer-note" type="text" placeholder="Срок, задача, особенности заказа"></label>
+          </div>
+          <div class="workspace-actions"><button type="button" class="button button--accent" id="download-draft" disabled>Скачать черновик .txt <span>↓</span></button><button type="button" class="button button--light-outline" id="copy-draft" disabled>Скопировать</button></div>
+          <p class="workspace-disclaimer" id="form-mode-note"><strong>Демонстрационный режим.</strong> Сайт пока не передаёт заявки владельцу и не отправляет введённые данные на сервер. Можно проверить разбор и скачать подготовленный черновик. Онлайн-отправка включается после настройки оператора персональных данных, согласия и канала получения заявок.</p>
+          <p class="workspace-feedback" id="workspace-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compatibility-section" id="compatibility">
+      <div class="wrap compatibility__grid">
+        <div>
+          <div class="eyebrow"><span>04</span> СОВМЕСТИМОСТЬ</div>
+          <h2>Размер — ещё<br>не доказательство.</h2>
+          <p class="section-intro">Крепёж подбирается по точной модели инструмента, типу и серии. Совпадение отдельных размеров не подтверждает совместимость.</p>
+          <button type="button" class="button button--dark" data-open-compatibility>Проверить совместимость <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="verification-list">
+          <div class="verification-row"><span class="verification-symbol verification-symbol--confirmed">✓</span><div><b>Подтверждено</b><p>Есть документ, тестовый образец или подтверждение специалиста.</p></div><small>CONFIRMED</small></div>
+          <div class="verification-row"><span class="verification-symbol verification-symbol--conditional">~</span><div><b>Условно</b><p>Есть ограничения или условия, которые нужно явно указать.</p></div><small>CONDITIONAL</small></div>
+          <div class="verification-row"><span class="verification-symbol verification-symbol--unknown">?</span><div><b>Требует проверки</b><p>Доказательств недостаточно. Подходит ли товар — неизвестно.</p></div><small>UNKNOWN</small></div>
+          <div class="verification-row"><span class="verification-symbol verification-symbol--negative">×</span><div><b>Не совместимо</b><p>Есть проверенное основание не рекомендовать эту позицию.</p></div><small>INCOMPATIBLE</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="airt-section" id="airt">
+      <div class="wrap airt__grid">
+        <div class="airt-brand"><span>БРЕНД ПРОДУКЦИИ</span><strong>Air<span>T</span></strong><div class="airt-rule"></div><small>FASTENERS / PRODUCT LINE</small></div>
+        <div class="airt-copy">
+          <div class="eyebrow eyebrow--light"><span>05</span> AIRТ</div>
+          <h2>Отдельный бренд.<br>Понятная область применения.</h2>
+          <p>AirT относится к скобам для пневмостеплеров и гвоздям, штифтам и шпилькам. По информации владельца, продукция заказывается на китайском производстве с маркировкой AirT, а технические требования задаёт владелец бизнеса.</p>
+          <div class="airt-facts"><div><b>01</b><span>Проверка поступающих партий — по заявлению владельца.</span></div><div><b>02</b><span>Параметры и документы публикуются после сверки.</span></div><div><b>03</b><span>AirT не является обозначением продавца.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="wrap">
+        <div class="section-heading section-heading--compact">
+          <div><div class="eyebrow"><span>06</span> ПНЕВМОИНСТРУМЕНТ</div><h2>Подбор по модели,<br>а не по внешнему сходству.</h2></div>
+          <p class="section-heading__note">В анкете названы BEA, BOSTITCH, PREBENA и SENCO. Конкретные модели и сервисная авторизация пока не подтверждены — поэтому логотипы и заявления о дилерстве здесь не используются.</p>
+        </div>
+        <div class="tool-types">
+          <div><span>01</span><h3>Мебельные и обивочные степлеры</h3><p>Тип операции, крепёж, рабочее давление и конфигурация магазина.</p></div>
+          <div><span>02</span><h3>Каркасные степлеры</h3><p>Серия крепежа, длина и сечение, материал основания.</p></div>
+          <div><span>03</span><h3>Нейлеры и пистолеты для штифтов</h3><p>Тип колляции, геометрия крепежа и модель инструмента.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section section-dark" id="service">
+      <div class="wrap service__grid">
+        <div><div class="eyebrow eyebrow--light"><span>07</span> РЕМОНТ И ЗАПЧАСТИ</div><h2>Сначала модель<br><em>и симптомы.</em></h2><p>Для отдельных моделей доступны запчасти и ремкомплекты. Возможность приёма инструмента в ремонт, порядок передачи и условия подтверждаются индивидуально.</p><button class="button button--accent" type="button" data-open-repair>Оставить предварительный запрос <span aria-hidden="true">↗</span></button></div>
+        <div class="service-note"><span>REPAIR / INTAKE</span><div class="service-note__line"></div><b>Марка и точная модель</b><b>Описание неисправности</b><b>Фото шильдика или узла — по желанию</b><p>Не обещаем ремонт всех марок, фиксированные сроки или стоимость до диагностики.</p></div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="wrap">
+        <div class="section-heading section-heading--compact"><div><div class="eyebrow"><span>08</span> КАК РАБОТАЕМ</div><h2>От артикула<br>до отгрузки.</h2></div><p class="section-heading__note">Текущая схема продаж строится вокруг повторных заказов и персонального уточнения цены, наличия и условий поставки.</p></div>
+        <div class="process-line">
+          <div><b>01</b><h3>Запрос</h3><p>Артикул, список, фото или модель инструмента.</p></div>
+          <div><b>02</b><h3>Проверка</h3><p>Идентификация позиции и совместимости.</p></div>
+          <div><b>03</b><h3>Условия</h3><p>Цена, наличие, поставка и кратность по позиции.</p></div>
+          <div><b>04</b><h3>Заказ</h3><p>Счёт организации и согласованная доставка.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="wrap footer__main">
+      <div class="footer__identity"><a class="brand brand--footer" href="#top"><span class="brand__symbol" aria-hidden="true"><b>Д</b><b>Л</b></span><span class="brand__name"><strong>Дядя Лёша</strong><small>КРЕПЁЖ · ПНЕВМОИНСТРУМЕНТ</small></span></a><p>B2B-подбор расходников и инструмента для производственных задач.</p></div>
+      <div class="footer__column"><b>Каталог</b><a href="#catalog">Обивочные скобы</a><a href="#catalog">Каркасные скобы</a><a href="#catalog">Гвозди и штифты</a><a href="#tools">Пневмоинструмент</a></div>
+      <div class="footer__column"><b>Помощь</b><a href="#quick-order">Запрос по списку</a><a href="#compatibility">Совместимость</a><a href="#service">Ремонт</a><a href="#airt">Бренд AirT</a></div>
+      <div class="footer__column footer__contact"><b>Регион работы</b><span>Москва</span><span>Доставка по России — условия уточняются</span><small>Телефон, email, реквизиты оператора и адрес будут добавлены после подтверждения владельцем.</small></div>
+    </div>
+    <div class="wrap footer__bottom"><span>© <span id="current-year"></span> «Дядя Лёша»</span><span>Информация о товарах и совместимости публикуется после проверки.</span></div>
+  </footer>
+
+  <dialog class="dialog" id="request-dialog" aria-labelledby="request-dialog-title">
+    <form method="dialog" class="dialog__close"><button type="submit" aria-label="Закрыть окно">×</button></form>
+    <span class="dialog__eyebrow">DL / COMPATIBILITY</span><h2 id="request-dialog-title">Проверка совместимости</h2>
+    <p>Укажите точную модель инструмента и известные параметры крепежа. Это локальный черновик: данные не отправляются владельцу.</p>
+    <form id="compat-form" class="dialog-form">
+      <label>Марка инструмента<input name="toolBrand" required placeholder="Например, PREBENA"></label>
+      <label>Точная модель<input name="toolModel" required placeholder="Модель с шильдика"></label>
+      <label>Тип / серия крепежа<input name="fastener" placeholder="Если известно"></label>
+      <label>Дополнительная информация<textarea name="details" rows="3" placeholder="Размеры, фото, схема — что известно"></textarea></label>
+      <button class="button button--dark" type="submit">Сформировать черновик <span>↗</span></button>
+    </form>
+    <div class="dialog-result" id="compat-result" hidden></div>
+  </dialog>
+
+  <dialog class="dialog" id="repair-dialog" aria-labelledby="repair-dialog-title">
+    <form method="dialog" class="dialog__close"><button type="submit" aria-label="Закрыть окно">×</button></form>
+    <span class="dialog__eyebrow">DL / REPAIR INTAKE</span><h2 id="repair-dialog-title">Предварительный запрос на ремонт</h2>
+    <p>Приём модели, сроки, стоимость и порядок передачи подтверждаются отдельно. Заполненные сведения останутся в подготовленном черновике на вашем устройстве.</p>
+    <form id="repair-form" class="dialog-form">
+      <label>Марка<input name="brand" required></label>
+      <label>Точная модель<input name="model" required></label>
+      <label>Неисправность<textarea name="fault" rows="4" required></textarea></label>
+      <label>Контакт для ответа<input name="contact" placeholder="Необязательно в локальном черновике"></label>
+      <button class="button button--dark" type="submit">Сформировать черновик <span>↗</span></button>
+    </form>
+    <div class="dialog-result" id="repair-result" hidden></div>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="compare-dialog" aria-labelledby="compare-title">
+    <form method="dialog" class="dialog__close"><button type="submit" aria-label="Закрыть окно сравнения">×</button></form>
+    <span class="dialog__eyebrow">DL / PRODUCT COMPARISON</span><h2 id="compare-title">Сравнение товаров</h2>
+    <p>Показываются только общие заполненные характеристики с одинаковыми единицами измерения. Для сравнения — до четырёх товаров одной категории.</p>
+    <div id="compare-content" class="compare-content"></div>
+  </dialog>
+
+  <dialog class="dialog" id="product-detail-dialog" aria-labelledby="product-detail-title">
+    <form method="dialog" class="dialog__close"><button type="submit" aria-label="Закрыть карточку">×</button></form>
+    <span class="dialog__eyebrow" data-detail-sku>SKU</span><h2 id="product-detail-title" data-detail-title>Товар</h2>
+    <p data-detail-description>Описание товара.</p>
+    <dl class="product-detail-attributes" data-detail-attributes></dl>
+    <p class="product-detail-price" data-detail-price>Цена по запросу</p>
+    <p class="product-detail-verification" data-detail-verification>Статус проверки</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
