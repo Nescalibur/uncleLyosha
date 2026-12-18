@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dyadya Lesha verified catalog SKU",
+  "type": "object",
+  "required": ["id", "slug", "title", "category", "published", "verification"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "sku": {"type": ["string", "null"]},
+    "brand": {"type": ["string", "null"]},
+    "manufacturer": {"type": ["string", "null"]},
+    "seller": {"const": "Дядя Лёша"},
+    "category": {"enum": ["upholstery-staples", "framing-staples", "nails-pins", "pneumatic-staplers", "pneumatic-nailers", "parts-kits", "other-consumables", "packaging-tools"]},
+    "series": {"type": ["string", "null"]},
+    "shortDescription": {"type": ["string", "null"]},
+    "description": {"type": ["string", "null"]},
+    "attributes": {"type": "object", "additionalProperties": {"type": ["string", "number", "integer", "null", "object"]}},
+    "package": {"type": ["object", "null"]},
+    "price": {"type": ["number", "null"], "minimum": 0},
+    "currency": {"type": ["string", "null"]},
+    "priceVisibility": {"enum": ["public", "request", "hidden"]},
+    "availability": {"enum": ["in_stock", "on_order", "out_of_stock", "unknown"]},
+    "availabilityUpdatedAt": {"type": ["string", "null"], "format": "date-time"},
+    "compatibilityRecordIds": {"type": "array", "items": {"type": "string"}},
+    "images": {"type": "array", "items": {"type": "string", "format": "uri"}},
+    "documents": {"type": "array", "items": {"type": "object"}},
+    "verification": {
+      "type": "object",
+      "required": ["identity", "fields"],
+      "properties": {
+        "identity": {"enum": ["confirmed", "requires_review", "unverified"]},
+        "source": {"type": ["string", "null"]},
+        "verifiedAt": {"type": ["string", "null"], "format": "date-time"},
+        "verifiedBy": {"type": ["string", "null"]},
+        "fields": {"type": "object", "additionalProperties": {"enum": ["document", "label", "sample_test", "owner_confirmation", "specialist_confirmation", "requires_review", "missing"]}}
+      },
+      "additionalProperties": false
+    },
+    "updatedAt": {"type": "string", "format": "date-time"},
+    "published": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}
