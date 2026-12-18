@@ -2,13 +2,15 @@
   "brandName": "AirT",
   "region": "Москва",
   "deliveryNote": "Самовывоз, курьер и транспортные компании; доставка по России. Сроки и стоимость уточняются по позиции.",
-  "phone": "",
-  "email": "",
+  "phone": "+7-916-015-34-71",
+  "email": "elfyara@gmail.com",
   "messengerUrl": "",
   "address": "",
   "workingHours": "",
   "privacyOperator": "",
   "privacyPolicyUrl": "",
   "prices": "Розничные цены публикуются после согласования; оптовые — по запросу.",
-  "payment": "Безналичный расчёт по счёту организации."
+  "payment": "Безналичный расчёт по счёту организации.",
+  "whatsappNumber": "79160153471",
+  "submissionEndpoint": "https://script.google.com/macros/s/AKfycbzXsKG9zzvWLYvXMhQXWEjUuvuLyYCiwUpNK5a4x8xWxpqH_LMNPGnG5Nd8EV_Z6VQWYA/exec"
 }
