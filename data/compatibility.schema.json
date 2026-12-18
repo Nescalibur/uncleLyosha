@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompatibilityRecord",
+  "type": "object",
+  "required": [
+    "id",
+    "tool_brand",
+    "tool_model",
+    "sku",
+    "fit_status",
+    "evidence_type",
+    "evidence_reference",
+    "verified_at",
+    "verified_by",
+    "notes"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "tool_brand": { "type": "string", "minLength": 1 },
+    "tool_model": { "type": "string", "minLength": 1 },
+    "fastener_type": { "type": ["string", "null"] },
+    "fastener_series": { "type": ["string", "null"] },
+    "sku": { "type": "string", "minLength": 1 },
+    "fit_status": { "enum": ["confirmed", "conditional", "unknown", "incompatible"] },
+    "evidence_type": { "enum": ["manufacturer_catalog", "technical_sheet", "sample_test", "owner_confirmation", "specialist_confirmation", "none"] },
+    "evidence_reference": { "type": ["string", "null"] },
+    "verified_at": { "type": ["string", "null"], "format": "date-time" },
+    "verified_by": { "type": ["string", "null"] },
+    "notes": { "type": "string" },
+    "created_at": { "type": ["string", "null"], "format": "date-time" },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "fit_status": { "enum": ["confirmed", "incompatible"] } }, "required": ["fit_status"] },
+      "then": {
+        "properties": { "evidence_reference": { "type": "string", "minLength": 1 }, "verified_at": { "type": "string", "format": "date-time" }, "verified_by": { "type": "string", "minLength": 1 }, "evidence_type": { "not": { "const": "none" } } }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
