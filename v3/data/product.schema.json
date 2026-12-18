@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Uncle Lesha product record v2",
+  "type": "object",
+  "required": ["id", "slug", "title", "category", "availability", "published", "updatedAt"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "category": {"enum": ["staples", "nails", "tools", "spares", "air", "other"]},
+    "brand": {"type": ["string", "null"]},
+    "model": {"type": ["string", "null"]},
+    "sku": {"type": ["string", "null"]},
+    "shortDescription": {"type": ["string", "null"]},
+    "description": {"type": ["string", "null"]},
+    "images": {"type": "array", "items": {"type": "string"}},
+    "price": {"type": ["number", "null"], "minimum": 0},
+    "priceVisible": {"type": "boolean"},
+    "currency": {"type": "string", "default": "RUB"},
+    "availability": {"enum": ["in_stock", "on_order", "out_of_stock", "unknown"]},
+    "package": {"type": ["string", "null"]},
+    "orderMultiple": {"type": ["integer", "null"], "minimum": 1},
+    "attributes": {"type": "array", "items": {"type": "object", "required": ["name", "value"], "properties": {"name": {"type": "string"}, "value": {"type": "string"}, "unit": {"type": ["string", "null"]}, "verification": {"enum": ["document", "label", "sample_test", "owner_confirmation", "specialist_confirmation", "requires_verification", "missing"]}, "source": {"type": ["string", "null"]}}}},
+    "compatibility": {"type": "array", "items": {"type": "object", "properties": {"toolBrand": {"type": "string"}, "toolModel": {"type": "string"}, "fastenerSeries": {"type": "string"}, "status": {"enum": ["confirmed", "conditional", "requires_verification", "incompatible"]}, "evidenceType": {"type": "string"}, "evidenceReference": {"type": "string"}, "verifiedAt": {"type": "string"}, "verifiedBy": {"type": "string"}, "note": {"type": "string"}}}},
+    "documents": {"type": "array", "items": {"type": "string"}},
+    "updatedAt": {"type": "string", "format": "date"},
+    "priceUpdatedAt": {"type": ["string", "null"], "format": "date"},
+    "published": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

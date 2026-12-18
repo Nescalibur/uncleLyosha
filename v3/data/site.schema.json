@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site settings",
+  "type": "object",
+  "required": ["sellerName", "brandName", "region"],
+  "properties": {
+    "sellerName": {"type": "string"},
+    "brandName": {"type": "string"},
+    "region": {"type": "string"},
+    "deliveryNote": {"type": "string"},
+    "phone": {"type": "string"},
+    "email": {"type": "string"},
+    "messengerUrl": {"type": "string"},
+    "address": {"type": "string"},
+    "workingHours": {"type": "string"},
+    "personalDataOperator": {"type": "string"},
+    "privacyPolicyUrl": {"type": "string"}
+  },
+  "additionalProperties": false
+}

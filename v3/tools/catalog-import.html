@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Импорт каталога — Дядя Лёша</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    body{padding-bottom:50px}.import-wrap{max-width:980px;margin:42px auto;width:calc(100% - 34px)}.import-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}.import-head h1{font:42px/1.05 var(--serif);margin:8px 0}.import-head p{max-width:620px;color:var(--muted);font-size:12px}.import-card{margin-top:22px;padding:22px;background:var(--white);border:1px solid var(--line)}.import-card h2{font:24px var(--serif);margin:0 0 8px}.import-card>p{font-size:11px;color:var(--muted)}.file-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.file-control{display:grid;gap:8px;padding:15px;background:#eeece4;border:1px solid var(--line)}.file-control label{font-size:11px;font-weight:bold}.file-control input{font-size:11px;max-width:100%}.import-help{font-size:10px;color:#77786e;line-height:1.6}.import-options{display:flex;align-items:center;gap:10px;margin:15px 0;font-size:11px}.notice{padding:12px 14px;background:#f1eee5;border-left:3px solid var(--oxide);font-size:11px;line-height:1.65;color:#67695e;margin:15px 0}.notice strong{color:var(--ink)}.import-status{margin:18px 0;padding:13px;border:1px solid var(--line);font-size:11px;color:var(--muted);white-space:pre-wrap}.import-status.ok{border-color:#9eaf99;color:#415c41;background:#f2f5ef}.import-status.error{border-color:#c99589;color:#8e3f31;background:#faf0ed}.preview-wrap{overflow:auto;margin-top:16px}.preview-table{border-collapse:collapse;width:100%;font-size:10px}.preview-table th,.preview-table td{border-bottom:1px solid var(--line);padding:9px;text-align:left;white-space:nowrap}.preview-table th{font:9px var(--mono);letter-spacing:.06em;color:#7a7b71}.preview-table td.error{color:var(--oxide);font-weight:bold}.import-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.import-actions button{min-height:44px}.secondary-link{font-size:11px;text-decoration:underline;color:var(--muted)}@media(max-width:680px){.import-head{display:block}.import-head h1{font-size:35px}.file-grid{grid-template-columns:1fr}.import-card{padding:15px}}
+  </style>
+  <script src="import-core.js" defer></script>
+  <script src="import.js" defer></script>
+</head>
+<body>
+  <main class="import-wrap">
+    <header class="import-head">
+      <div><p class="eyebrow"><span class="eyebrow-rule"></span> ЛОКАЛЬНЫЙ ИНСТРУМЕНТ ВЛАДЕЛЬЦА</p><h1>Обновление каталога</h1><p>Загрузите текущий `products.json` и новый CSV из Excel. Инструмент объединит записи по артикулу, покажет ошибки и сформирует новый файл. Файлы обрабатываются только в вашем браузере.</p></div>
+      <a class="secondary-link" href="../index.html">← На сайт</a>
+    </header>
+    <section class="import-card">
+      <h2>1. Выберите файлы</h2>
+      <p>Текущий JSON нужен, чтобы не потерять фотографии, характеристики и подтверждения совместимости при обновлении только цен или описаний.</p>
+      <div class="file-grid">
+        <div class="file-control"><label for="json-file">Текущий data/products.json</label><input id="json-file" type="file" accept="application/json,.json"><span class="import-help">Первый импорт: можно оставить пустым. Для обновления текущего каталога — выберите файл.</span></div>
+        <div class="file-control"><label for="csv-file">Новая выгрузка CSV</label><input id="csv-file" type="file" accept="text/csv,.csv,.txt" required><span class="import-help">В Excel: «Сохранить как» → CSV UTF-8. Поддерживаются `;`, `,` и табуляция. Первая строка — заголовки.</span></div>
+      </div>
+      <div class="notice"><strong>Безопасное объединение:</strong> пустая ячейка не стирает уже существующее значение. Чтобы намеренно очистить поле `price`, укажите `__CLEAR__`. Новые товары добавляются, существующие — обновляются по точному артикулу, отсутствующие в CSV товары не удаляются.</div>
+      <div class="import-options"><input id="show-only-changes" type="checkbox" checked><label for="show-only-changes">Показывать только изменённые строки в предварительном просмотре</label></div>
+      <div class="import-actions"><button class="button button-dark" id="analyse" type="button">Проверить и объединить <span>↘</span></button><button class="button button-outline" id="download-template" type="button">Скачать CSV-шаблон ↓</button></div>
+      <div id="status" class="import-status" role="status" aria-live="polite">Ожидаются файлы. Ничего не отправляется в интернет.</div>
+      <div id="preview" class="preview-wrap" hidden></div>
+      <div class="import-actions"><button class="button button-accent" id="download-json" type="button" disabled>Скачать новый products.json <span>↓</span></button></div>
+    </section>
+    <section class="import-card">
+      <h2>2. Как перенести результат на сайт</h2>
+      <ol class="import-help">
+        <li>Проверьте все ошибки и скачайте новый `products.json`.</li>
+        <li>Сохраните резервную копию старого файла.</li>
+        <li>Замените `data/products.json` в репозитории новым файлом через GitHub → Add file → Upload files (или через Pages CMS, если работаете там).</li>
+        <li>Откройте каталог и проверьте несколько карточек, цены, изображения и статусы до публикации.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
