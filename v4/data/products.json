@@ -1,0 +1,356 @@
+[
+  {
+    "id": "airt-pse90eg",
+    "slug": "kolcevye-gvozdi-pse90eg",
+    "sku": "PSE90EG",
+    "title": "Гвозди кольцевые AirT PSE90EG",
+    "category": "nails",
+    "brand": "AirT",
+    "shortDescription": "Оцинкованные кольцевые гвозди.",
+    "description": "Позиция с упаковочной этикетки AirT PSE90EG. Размер, покрытие и фасовка перенесены с предоставленной маркировки. Совместимость с конкретной моделью гвоздезабивателя проверяется отдельно.",
+    "images": [
+      "assets/images/products/pse90eg-ring-nails.jpg",
+      "assets/images/products/pse90eg-package-reference.jpg"
+    ],
+    "price": null,
+    "priceVisible": false,
+    "currency": "RUB",
+    "availability": "unknown",
+    "orderMultiple": null,
+    "comparisonGroup": "nails",
+    "attributes": [
+      {
+        "name": "Тип",
+        "key": "type",
+        "value": "Гвозди кольцевые",
+        "unit": "",
+        "verification": "label",
+        "source": "Предоставленная упаковочная этикетка AirT"
+      },
+      {
+        "name": "Длина",
+        "key": "length",
+        "value": "90",
+        "unit": "мм",
+        "verification": "label",
+        "source": "Предоставленная упаковочная этикетка AirT"
+      },
+      {
+        "name": "Диаметр",
+        "key": "diameter",
+        "value": "3,05",
+        "unit": "мм",
+        "verification": "label",
+        "source": "Предоставленная упаковочная этикетка AirT"
+      },
+      {
+        "name": "Покрытие",
+        "key": "coating",
+        "value": "Оцинкованные",
+        "unit": "",
+        "verification": "label",
+        "source": "Предоставленная упаковочная этикетка AirT"
+      },
+      {
+        "name": "Фасовка",
+        "key": "package",
+        "value": "2 000",
+        "unit": "шт.",
+        "verification": "label",
+        "source": "Предоставленная упаковочная этикетка AirT"
+      }
+    ],
+    "compatibility": [],
+    "identity": {
+      "status": "identified_by_label",
+      "source": "Этикетка упаковки AirT PSE90EG"
+    },
+    "published": true,
+    "demo": false,
+    "updatedAt": "2026-12-18",
+    "documents": []
+  },
+  {
+    "id": "airt-b06baap",
+    "slug": "skoba-obivochnaya-b06baap",
+    "sku": "B06BAAP",
+    "title": "Скоба обивочная AirT B06BAAP",
+    "category": "staples",
+    "stapleType": "Обивочная",
+    "brand": "AirT",
+    "shortDescription": "Артикул из перечня обивочных скоб.",
+    "description": "В анкете владельца B06BAAP указан как обивочная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.",
+    "images": [
+      "assets/images/products/b06baap.jpg"
+    ],
+    "price": null,
+    "priceVisible": false,
+    "currency": "RUB",
+    "availability": "unknown",
+    "orderMultiple": null,
+    "comparisonGroup": "upholstery-staples",
+    "attributes": [
+      {
+        "name": "Тип скобы",
+        "key": "type",
+        "value": "Обивочная",
+        "unit": "",
+        "verification": "owner_confirmation",
+        "source": "Анкета владельца, Q19"
+      },
+      {
+        "name": "Ширина спинки",
+        "key": "crown",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Длина ножки",
+        "key": "leg",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Сечение проволоки",
+        "key": "wire",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Фасовка",
+        "key": "package",
+        "value": null,
+        "unit": "шт.",
+        "verification": "missing",
+        "source": null
+      }
+    ],
+    "compatibility": [],
+    "identity": {
+      "status": "requires_verification",
+      "source": "Анкета владельца, Q19"
+    },
+    "published": true,
+    "demo": true,
+    "updatedAt": "2026-12-18",
+    "documents": []
+  },
+  {
+    "id": "airt-c06baap",
+    "slug": "skoba-obivochnaya-c06baap",
+    "sku": "C06BAAP",
+    "title": "Скоба обивочная AirT C06BAAP",
+    "category": "staples",
+    "stapleType": "Обивочная",
+    "brand": "AirT",
+    "shortDescription": "Артикул из перечня обивочных скоб.",
+    "description": "В анкете владельца C06BAAP указан как обивочная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.",
+    "images": [
+      "assets/images/products/c06baap.jpg"
+    ],
+    "price": null,
+    "priceVisible": false,
+    "currency": "RUB",
+    "availability": "unknown",
+    "orderMultiple": null,
+    "comparisonGroup": "upholstery-staples",
+    "attributes": [
+      {
+        "name": "Тип скобы",
+        "key": "type",
+        "value": "Обивочная",
+        "unit": "",
+        "verification": "owner_confirmation",
+        "source": "Анкета владельца, Q19"
+      },
+      {
+        "name": "Ширина спинки",
+        "key": "crown",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Длина ножки",
+        "key": "leg",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Сечение проволоки",
+        "key": "wire",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Фасовка",
+        "key": "package",
+        "value": null,
+        "unit": "шт.",
+        "verification": "missing",
+        "source": null
+      }
+    ],
+    "compatibility": [],
+    "identity": {
+      "status": "requires_verification",
+      "source": "Анкета владельца, Q19"
+    },
+    "published": true,
+    "demo": true,
+    "updatedAt": "2026-12-18",
+    "documents": []
+  },
+  {
+    "id": "airt-m17bab",
+    "slug": "skoba-karkasnaya-m17bab",
+    "sku": "M17BAB",
+    "title": "Скоба каркасная AirT M17BAB",
+    "category": "staples",
+    "stapleType": "Каркасная",
+    "brand": "AirT",
+    "shortDescription": "Артикул из перечня каркасных скоб.",
+    "description": "В анкете владельца M17BAB указан как каркасная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.",
+    "images": [
+      "assets/images/products/m17bab.jpg"
+    ],
+    "price": null,
+    "priceVisible": false,
+    "currency": "RUB",
+    "availability": "unknown",
+    "orderMultiple": null,
+    "comparisonGroup": "framing-staples",
+    "attributes": [
+      {
+        "name": "Тип скобы",
+        "key": "type",
+        "value": "Каркасная",
+        "unit": "",
+        "verification": "owner_confirmation",
+        "source": "Анкета владельца, Q19"
+      },
+      {
+        "name": "Ширина спинки",
+        "key": "crown",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Длина ножки",
+        "key": "leg",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Сечение проволоки",
+        "key": "wire",
+        "value": null,
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Фасовка",
+        "key": "package",
+        "value": null,
+        "unit": "шт.",
+        "verification": "missing",
+        "source": null
+      }
+    ],
+    "compatibility": [],
+    "identity": {
+      "status": "requires_verification",
+      "source": "Анкета владельца, Q19"
+    },
+    "published": true,
+    "demo": true,
+    "updatedAt": "2026-12-18",
+    "documents": []
+  },
+  {
+    "id": "airt-n21bab",
+    "slug": "skoba-karkasnaya-n21bab",
+    "sku": "N21BAB",
+    "title": "Скоба каркасная AirT N21BAB",
+    "category": "staples",
+    "stapleType": "Каркасная",
+    "brand": "AirT",
+    "shortDescription": "Артикул из перечня каркасных скоб.",
+    "description": "В анкете владельца N21BAB указан как каркасная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.",
+    "images": [
+      "assets/images/products/n21bab.jpg"
+    ],
+    "price": null,
+    "priceVisible": false,
+    "currency": "RUB",
+    "availability": "unknown",
+    "orderMultiple": null,
+    "comparisonGroup": "framing-staples",
+    "attributes": [
+      {
+        "name": "Тип скобы",
+        "key": "type",
+        "value": "Каркасная",
+        "unit": "",
+        "verification": "owner_confirmation",
+        "source": "Анкета владельца, Q19"
+      },
+      {
+        "name": "Ширина спинки",
+        "key": "crown",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Длина ножки",
+        "key": "leg",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Сечение проволоки",
+        "key": "wire",
+        "value": null,
+        "unit": "мм",
+        "verification": "missing",
+        "source": null
+      },
+      {
+        "name": "Фасовка",
+        "key": "package",
+        "value": null,
+        "unit": "шт.",
+        "verification": "missing",
+        "source": null
+      }
+    ],
+    "compatibility": [],
+    "identity": {
+      "status": "requires_verification",
+      "source": "Анкета владельца, Q19"
+    },
+    "published": true,
+    "demo": true,
+    "updatedAt": "2026-12-18",
+    "documents": []
+  }
+]

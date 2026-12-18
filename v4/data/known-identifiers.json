@@ -1,0 +1,7 @@
+[
+  {"code":"PSE90EG","kind":"Гвозди кольцевые","source":"Этикетка упаковки AirT","status":"identified_by_label"},
+  {"code":"B06BAAP","kind":"Обивочная скоба","source":"Анкета владельца Q19","status":"requires_verification"},
+  {"code":"C06BAAP","kind":"Обивочная скоба","source":"Анкета владельца Q19","status":"requires_verification"},
+  {"code":"M17BAB","kind":"Каркасная скоба","source":"Анкета владельца Q19","status":"requires_verification"},
+  {"code":"N21BAB","kind":"Каркасная скоба","source":"Анкета владельца Q19","status":"requires_verification"}
+]

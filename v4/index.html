@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="AirT — скобы, гвозди, штифты, шпильки и пневмоинструмент. Поиск по артикулу, быстрый запрос по списку и подбор совместимости.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AirT — крепёж и пневмоинструмент</title>
+  <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/parser.js" defer></script>
+  <script src="assets/js/catalog-core.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>Крепёж и пневмоинструмент для производства</span><span>Москва · Доставка по России</span></div></div>
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="#top" aria-label="AirT — на главную"><img src="assets/images/brand/airt-logo.png" alt="AirT"></a>
+      <button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#quick-order">Запрос по списку</a>
+        <a href="#compatibility">Подбор</a>
+        <a href="#service">Сервис</a>
+        <a href="#delivery">Оплата и доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-tools">
+        <label class="header-search"><span aria-hidden="true">⌕</span><input id="header-search" type="search" placeholder="Артикул или название" aria-label="Поиск по каталогу"><kbd>↵</kbd></label>
+        <button class="header-icon" id="favorites-open" type="button" aria-label="Избранное">♡ <b id="favorites-count">0</b></button>
+        <button class="header-icon" id="compare-open" type="button" aria-label="Открыть сравнение">⇄ <b id="compare-count">0</b></button>
+        <button class="header-request" id="request-open" type="button">Мой запрос <b id="request-count">0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-photo" role="img" aria-label="Крупный план оцинкованных кольцевых гвоздей AirT"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span></span> AirT · КРЕПЁЖ И ИНСТРУМЕНТ</div>
+          <h1>Крепёж, который<br><em>подходит к работе.</em></h1>
+          <p>Скобы, гвозди и пневмоинструмент для мебельного производства, столярных и упаковочных работ.</p>
+          <div class="hero-actions"><a class="button button-red" href="#catalog">Перейти в каталог <span>→</span></a><a class="button button-outline-light" href="#quick-order">Отправить список артикулов</a></div>
+          <div class="hero-note">Подбор по артикулу, серии или модели инструмента.</div>
+        </div>
+        <div class="hero-product"><img src="assets/images/products/pse90eg-ring-nails.jpg" alt="Оцинкованные кольцевые гвозди AirT крупным планом"><div class="hero-product-caption"><b>Кольцевые гвозди AirT</b><span>Артикул PSE90EG · 90 × 3,05 мм</span><small>Изображение для предварительного представления</small></div></div>
+      </div>
+    </section>
+
+    <section class="service-line" aria-label="Основные возможности">
+      <div class="container service-line-grid">
+        <a href="#catalog"><span class="service-line-icon">⌕</span><span><b>Поиск по артикулу</b><small>Название, серия или модель</small></span></a>
+        <a href="#quick-order"><span class="service-line-icon">≡</span><span><b>Запрос по списку</b><small>Несколько позиций за раз</small></span></a>
+        <a href="#compatibility"><span class="service-line-icon">✓</span><span><b>Проверка совместимости</b><small>По конкретной модели</small></span></a>
+        <a href="#delivery"><span class="service-line-icon">↗</span><span><b>Поставка для организаций</b><small>Оплата по счёту</small></span></a>
+      </div>
+    </section>
+
+    <section class="audience-strip"><div class="container audience-inner"><b>Для кого</b><div class="audience-tags"><span>Мебельные производства</span><span>Мебельные мастерские</span><span>Дверные и столярные цеха</span><span>Производители окон</span><span>Тарные и упаковочные производства</span><span>Сервисные мастерские</span><span>Оптовые компании</span><span>Частные мастера</span><span>Другие производства</span><span>Другие покупатели</span></div></div></section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">КАТАЛОГ AirT</p><h2>Крепёж и инструмент</h2><p class="section-lead">Найдите позицию по артикулу или выберите нужную группу товаров.</p></div>
+          <div class="catalog-total" id="catalog-total">Позиции каталога загружаются…</div>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <button class="category-card is-active" data-category="all" type="button"><span class="category-title">Все товары</span><span class="category-count" id="count-all">—</span></button>
+          <button class="category-card has-image" data-category="staples" type="button"><img src="assets/images/categories/staples.jpg" alt="Скобы для пневмостеплеров" loading="lazy"><span class="category-title">Скобы</span><span class="category-count" id="count-staples">—</span></button>
+          <button class="category-card has-image" data-category="nails" type="button"><img src="assets/images/categories/nails.jpg" alt="Гвозди для пневмоинструмента" loading="lazy"><span class="category-title">Гвозди</span><span class="category-count" id="count-nails">—</span></button>
+          <button class="category-card has-image" data-category="tools" type="button"><img src="assets/images/categories/tools.jpg" alt="Пневматический крепёжный инструмент" loading="lazy"><span class="category-title">Пневмостеплеры и нейлеры</span><span class="category-count" id="count-tools">—</span></button>
+          <button class="category-card has-image" data-category="pins" type="button"><img src="assets/images/categories/pins.jpg" alt="Штифты и шпильки" loading="lazy"><span class="category-title">Штифты и шпильки</span><span class="category-count" id="count-pins">—</span></button>
+          <button class="category-card" data-category="spares" type="button"><span class="category-title">Запчасти и ремкомплекты</span><span class="category-count" id="count-spares">—</span></button>
+          <button class="category-card" data-category="hoses" type="button"><span class="category-title">Шланги, трубки и фитинги</span><span class="category-count" id="count-hoses">—</span></button>
+          <button class="category-card" data-category="air" type="button"><span class="category-title">Подготовка воздуха</span><span class="category-count" id="count-air">—</span></button>
+          <button class="category-card" data-category="compressors" type="button"><span class="category-title">Компрессоры</span><span class="category-count" id="count-compressors">—</span></button>
+          <button class="category-card" data-category="packaging" type="button"><span class="category-title">Инструмент для упаковки</span><span class="category-count" id="count-packaging">—</span></button>
+          <button class="category-card" data-category="handtools" type="button"><span class="category-title">Ручной и электроинструмент</span><span class="category-count" id="count-handtools">—</span></button>
+          <button class="category-card" data-category="other" type="button"><span class="category-title">Другие расходники</span><span class="category-count" id="count-other">—</span></button>
+        </div>
+        <div class="catalog-controls">
+          <label class="catalog-search"><span>⌕</span><input id="catalog-search" type="search" placeholder="Введите артикул, название, серию или модель…" aria-label="Поиск по каталогу"><button id="clear-search" type="button" hidden aria-label="Очистить поиск">×</button></label>
+          <select id="sort-select" aria-label="Сортировка"><option value="relevance">По совпадению</option><option value="title">По названию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select>
+        </div>
+        <div class="active-filter"><span id="active-filter">Все товары</span><button id="reset-filters" type="button">Сбросить фильтры</button></div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="quick-order-section" id="quick-order">
+      <div class="container quick-order-layout">
+        <div class="quick-intro">
+          <p class="eyebrow eyebrow-light">БЫСТРЫЙ ЗАПРОС</p>
+          <h2>У вас список<br>артикулов?</h2>
+          <p>Вставьте позиции из Excel или письма. Проверьте количество и сохраните заявку одним файлом.</p>
+          <div class="quick-points"><span>✓ Исходные строки сохраняются</span><span>✓ Повторы не объединяются</span><span>✓ Неизвестные позиции остаются в запросе</span></div>
+        </div>
+        <div class="workbench">
+          <label class="field-label" for="bulk-input">Список позиций</label>
+          <textarea id="bulk-input" rows="7" spellcheck="false" placeholder="Например:&#10;PSE90EG    20&#10;B06BAAP    500&#10;M17BAB     300"></textarea>
+          <div class="input-foot"><span>Можно вставить столбцы из Excel: артикул и количество.</span><span>Одна позиция на строку</span></div>
+          <div class="workbench-actions"><button class="button button-red" id="parse-list" type="button">Разобрать список <span>→</span></button><button class="button button-quiet" id="clear-list" type="button">Очистить</button></div>
+          <div class="parsed-area" id="parsed-area" hidden>
+            <div class="parsed-heading"><div><h3>Проверьте позиции</h3><p>Исходная строка сохранена; артикул и количество можно исправить.</p></div><span class="parsed-count" id="parsed-count"></span></div>
+            <div class="parsed-summary" id="parsed-summary"></div>
+            <div class="parsed-rows" id="parsed-rows"></div>
+            <div class="request-details">
+              <h3>Куда направить ответ</h3>
+              <div class="form-grid"><label>Организация или имя<input id="customer-name" type="text" autocomplete="organization" placeholder="Название организации"></label><label>Телефон или email для связи<input id="customer-contact" type="text" autocomplete="email" placeholder="Контакт для ответа"></label></div>
+              <label>Комментарий к запросу<textarea id="customer-note" rows="2" placeholder="Сроки, условия, дополнительные сведения"></textarea></label>
+              <label class="photo-upload-label">Фото товара, этикетки или маркировки<input id="request-photos" type="file" accept="image/*" multiple><small id="photo-help">Можно приложить несколько изображений; они войдут в единый файл заявки.</small></label>
+            </div>
+            <div class="export-actions"><button class="button button-red" id="download-request" type="button">Скачать заявку <span>↓</span></button><button class="button button-outline" id="copy-request" type="button">Скопировать текст</button></div>
+            <p class="form-note">Заявка формируется в файл на вашем устройстве. Онлайн-отправка будет подключена после настройки канала приёма заявок.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-explain" id="comparison-info">
+      <div class="container compare-info-grid">
+        <div><p class="eyebrow">СРАВНЕНИЕ</p><h2>Сопоставьте<br>характеристики.</h2><p class="section-lead">Добавьте две или больше позиции одной группы. Сайт покажет общие заполненные параметры, а отсутствующие данные не будет подменять догадками.</p></div>
+        <div class="compare-steps"><div><b>01</b><span>Добавьте товары кнопкой «Сравнить» в каталоге.</span></div><div><b>02</b><span>Откройте панель сравнения внизу экрана.</span></div><div><b>03</b><span>Сравните артикулы и параметры; неизвестные значения отмечены отдельно.</span></div></div>
+      </div>
+    </section>
+
+    <section class="section brand-section" id="about">
+      <div class="container brand-layout">
+        <div class="brand-visual"><img src="assets/images/products/pse90eg-package-reference.jpg" alt="Этикетка упаковки кольцевых гвоздей AirT PSE90EG"></div>
+        <div class="brand-copy"><p class="eyebrow">БРЕНД AirT</p><h2>Расходные материалы<br>под маркой AirT.</h2><p>AirT — марка скоб, гвоздей, штифтов и шпилек. Для каждой позиции важны точный артикул, параметры, упаковка и проверенная совместимость с инструментом.</p><p>Входящие партии проверяются. Конкретные характеристики и условия поставки уточняются по товарной позиции.</p><a class="text-link" href="#catalog">Посмотреть каталог <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section request-services" id="compatibility">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">ПОМОЩЬ С ПОДБОРОМ</p><h2>Нужна проверка или консультация?</h2><p class="section-lead">Укажите модель инструмента и артикул крепежа. Специалист проверит данные и уточнит возможность поставки.</p></div></div>
+        <div class="service-cards">
+          <article class="service-card"><div class="service-card-number">01</div><h3>Проверить совместимость</h3><p>Подбор крепежа по точной модели пневмостеплера или нейлера.</p><button class="text-link" data-open-dialog="compat-dialog" type="button">Запросить проверку <span>→</span></button></article>
+          <article class="service-card" id="service"><div class="service-card-number">02</div><h3>Ремонт инструмента</h3><p>Опишите неисправность, укажите марку и модель. Возможность приёма подтверждается отдельно.</p><button class="text-link" data-open-dialog="repair-dialog" type="button">Описать неисправность <span>→</span></button></article>
+          <article class="service-card"><div class="service-card-number">03</div><h3>Подобрать расходники</h3><p>Можно начать с артикула, фотографии этикетки или модели инструмента.</p><a class="text-link" href="#quick-order">Отправить список <span>→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery-section" id="delivery">
+      <div class="container delivery-grid">
+        <div><p class="eyebrow eyebrow-light">ОПЛАТА И ДОСТАВКА</p><h2>Для организаций<br>и производств.</h2></div>
+        <div class="delivery-items"><div><b>Оплата</b><p id="delivery-payment">Безналичный расчёт по счёту организации.</p></div><div><b>Получение и доставка</b><p id="delivery-note">Самовывоз, курьер и транспортные компании; доставка по России. Сроки и стоимость уточняются по позиции.</p></div><div><b>Цены</b><p id="price-policy">Розничные цены публикуются после согласования; оптовые — по запросу.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="container contacts-grid"><div><p class="eyebrow">КОНТАКТЫ</p><h2>Обсудим вашу задачу.</h2><p class="section-lead">Подготовьте артикулы, модель инструмента или фотографию маркировки — это поможет быстрее разобраться с запросом.</p></div><div class="contacts-panel"><div><span>Регион работы</span><b id="contact-region">Москва</b></div><div><span>Поставка</span><b>Доставка по России</b></div><div><span>Оплата</span><b id="contact-payment">Счёт организации</b></div><div id="extra-contact"></div><p id="contact-placeholder">Контактные данные будут добавлены после согласования владельцем AirT.</p><a class="button button-red" href="#quick-order">Подготовить запрос <span>→</span></a></div></div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container faq-grid"><div><p class="eyebrow">ВОПРОСЫ</p><h2>Перед заказом.</h2></div><div class="faq-list">
+        <details><summary>Как проверить, подойдёт ли крепёж к инструменту?<span>＋</span></summary><p>Укажите точную марку и модель инструмента, а также артикул или серию крепежа. Совместимость подтверждается по документации, образцу или специалистом; по одному похожему размеру она не определяется.</p></details>
+        <details><summary>Можно ли запросить сразу несколько артикулов?<span>＋</span></summary><p>Да. Вставьте список из Excel в раздел «Запрос по списку». Повторы и неизвестные позиции сохраняются в заявке.</p></details>
+        <details><summary>Есть ли оптовые условия?<span>＋</span></summary><p>Оптовая цена предоставляется по запросу. Стоимость и кратность заказа уточняются для конкретной позиции.</p></details>
+        <details><summary>Как узнать наличие и срок поставки?<span>＋</span></summary><p>Наличие и срок поставки подтверждаются при обработке запроса. Онлайн-остатки на сайте не отображаются.</p></details>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><a class="footer-brand" href="#top"><img src="assets/images/brand/airt-logo.png" alt="AirT"><span>Крепёж и пневмоинструмент</span></a><div class="footer-nav"><a href="#catalog">Каталог</a><a href="#quick-order">Запрос по списку</a><a href="#compatibility">Подбор</a><a href="#delivery">Оплата и доставка</a><a href="#contacts">Контакты</a></div><div class="footer-bottom"><span>© <span id="current-year"></span> AirT</span><a id="privacy-link" href="policy.html">Обработка персональных данных</a></div></div></footer>
+
+  <div class="compare-dock" id="compare-dock" hidden><span><b id="dock-count">0</b> позиции для сравнения</span><button id="dock-compare" type="button">Сравнить</button><button id="dock-clear" type="button" aria-label="Очистить сравнение">×</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal" id="product-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="product-dialog-content"></div></dialog>
+  <dialog class="modal modal-wide" id="compare-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="compare-dialog-content"></div></dialog>
+  <dialog class="modal modal-wide" id="list-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="list-dialog-content"></div></dialog>
+  <dialog class="modal" id="compat-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><p class="eyebrow">ПРОВЕРКА СОВМЕСТИМОСТИ</p><h2>Подобрать крепёж к инструменту</h2><form id="compat-form" class="modal-form"><label>Марка инструмента<input name="toolBrand" placeholder="BEA, BOSTITCH, PREBENA, SENCO или другая марка"></label><label>Точная модель<input name="toolModel" required placeholder="Модель с шильдика"></label><label>Артикул или тип крепежа<input name="fastener" placeholder="Артикул, серия или размер"></label><label>Контакт для ответа<input name="contact" required placeholder="Телефон или email"></label><label>Дополнительная информация<textarea name="note" rows="3" placeholder="Материал, задача, другие сведения"></textarea></label><label>Фото этикетки или маркировки<input name="attachments" type="file" accept="image/*,video/*" multiple></label><button class="button button-red" type="submit">Сформировать запрос <span>↓</span></button></form><p class="form-note">После заполнения вы сможете скачать заявку со списком позиций и фотографиями.</p></dialog>
+  <dialog class="modal" id="repair-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><p class="eyebrow">РЕМОНТ ИНСТРУМЕНТА</p><h2>Опишите неисправность</h2><form id="repair-form" class="modal-form"><label>Марка инструмента<input name="toolBrand" placeholder="Марка"></label><label>Модель<input name="toolModel" required placeholder="Точная модель"></label><label>Неисправность<textarea name="fault" required rows="4" placeholder="Что происходит при работе"></textarea></label><label>Контакт для ответа<input name="contact" required placeholder="Телефон или email"></label><label>Фото или видео неисправности<input name="attachments" type="file" accept="image/*,video/*" multiple></label><button class="button button-red" type="submit">Сформировать запрос <span>↓</span></button></form><p class="form-note">Возможность приёма инструмента и порядок передачи подтверждаются отдельно.</p></dialog>
+  <script type="application/json" id="initial-site">{"brandName":"AirT","region":"Москва","deliveryNote":"Самовывоз, курьер и транспортные компании; доставка по России. Сроки и стоимость уточняются по позиции.","phone":"","email":"","messengerUrl":"","address":"","workingHours":"","privacyOperator":"","privacyPolicyUrl":"","prices":"Розничные цены публикуются после согласования; оптовые — по запросу.","payment":"Безналичный расчёт по счёту организации."}</script>
+  <script type="application/json" id="initial-products">[{"id":"airt-pse90eg","slug":"kolcevye-gvozdi-pse90eg","sku":"PSE90EG","title":"Гвозди кольцевые AirT PSE90EG","category":"nails","brand":"AirT","shortDescription":"Оцинкованные кольцевые гвозди.","description":"Позиция с упаковочной этикетки AirT PSE90EG. Размер, покрытие и фасовка перенесены с предоставленной маркировки. Совместимость с конкретной моделью гвоздезабивателя проверяется отдельно.","images":["assets/images/products/pse90eg-ring-nails.jpg","assets/images/products/pse90eg-package-reference.jpg"],"price":null,"priceVisible":false,"currency":"RUB","availability":"unknown","orderMultiple":null,"comparisonGroup":"nails","attributes":[{"name":"Тип","key":"type","value":"Гвозди кольцевые","unit":"","verification":"label","source":"Предоставленная упаковочная этикетка AirT"},{"name":"Длина","key":"length","value":"90","unit":"мм","verification":"label","source":"Предоставленная упаковочная этикетка AirT"},{"name":"Диаметр","key":"diameter","value":"3,05","unit":"мм","verification":"label","source":"Предоставленная упаковочная этикетка AirT"},{"name":"Покрытие","key":"coating","value":"Оцинкованные","unit":"","verification":"label","source":"Предоставленная упаковочная этикетка AirT"},{"name":"Фасовка","key":"package","value":"2 000","unit":"шт.","verification":"label","source":"Предоставленная упаковочная этикетка AirT"}],"compatibility":[],"identity":{"status":"identified_by_label","source":"Этикетка упаковки AirT PSE90EG"},"published":true,"demo":false,"updatedAt":"2026-12-18","documents":[]},{"id":"airt-b06baap","slug":"skoba-obivochnaya-b06baap","sku":"B06BAAP","title":"Скоба обивочная AirT B06BAAP","category":"staples","stapleType":"Обивочная","brand":"AirT","shortDescription":"Артикул из перечня обивочных скоб.","description":"В анкете владельца B06BAAP указан как обивочная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.","images":["assets/images/products/b06baap.jpg"],"price":null,"priceVisible":false,"currency":"RUB","availability":"unknown","orderMultiple":null,"comparisonGroup":"upholstery-staples","attributes":[{"name":"Тип скобы","key":"type","value":"Обивочная","unit":"","verification":"owner_confirmation","source":"Анкета владельца, Q19"},{"name":"Ширина спинки","key":"crown","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Длина ножки","key":"leg","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Сечение проволоки","key":"wire","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Фасовка","key":"package","value":null,"unit":"шт.","verification":"missing","source":null}],"compatibility":[],"identity":{"status":"requires_verification","source":"Анкета владельца, Q19"},"published":true,"demo":true,"updatedAt":"2026-12-18","documents":[]},{"id":"airt-c06baap","slug":"skoba-obivochnaya-c06baap","sku":"C06BAAP","title":"Скоба обивочная AirT C06BAAP","category":"staples","stapleType":"Обивочная","brand":"AirT","shortDescription":"Артикул из перечня обивочных скоб.","description":"В анкете владельца C06BAAP указан как обивочная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.","images":["assets/images/products/c06baap.jpg"],"price":null,"priceVisible":false,"currency":"RUB","availability":"unknown","orderMultiple":null,"comparisonGroup":"upholstery-staples","attributes":[{"name":"Тип скобы","key":"type","value":"Обивочная","unit":"","verification":"owner_confirmation","source":"Анкета владельца, Q19"},{"name":"Ширина спинки","key":"crown","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Длина ножки","key":"leg","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Сечение проволоки","key":"wire","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Фасовка","key":"package","value":null,"unit":"шт.","verification":"missing","source":null}],"compatibility":[],"identity":{"status":"requires_verification","source":"Анкета владельца, Q19"},"published":true,"demo":true,"updatedAt":"2026-12-18","documents":[]},{"id":"airt-m17bab","slug":"skoba-karkasnaya-m17bab","sku":"M17BAB","title":"Скоба каркасная AirT M17BAB","category":"staples","stapleType":"Каркасная","brand":"AirT","shortDescription":"Артикул из перечня каркасных скоб.","description":"В анкете владельца M17BAB указан как каркасная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.","images":["assets/images/products/m17bab.jpg"],"price":null,"priceVisible":false,"currency":"RUB","availability":"unknown","orderMultiple":null,"comparisonGroup":"framing-staples","attributes":[{"name":"Тип скобы","key":"type","value":"Каркасная","unit":"","verification":"owner_confirmation","source":"Анкета владельца, Q19"},{"name":"Ширина спинки","key":"crown","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Длина ножки","key":"leg","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Сечение проволоки","key":"wire","value":null,"verification":"missing","source":null},{"name":"Фасовка","key":"package","value":null,"unit":"шт.","verification":"missing","source":null}],"compatibility":[],"identity":{"status":"requires_verification","source":"Анкета владельца, Q19"},"published":true,"demo":true,"updatedAt":"2026-12-18","documents":[]},{"id":"airt-n21bab","slug":"skoba-karkasnaya-n21bab","sku":"N21BAB","title":"Скоба каркасная AirT N21BAB","category":"staples","stapleType":"Каркасная","brand":"AirT","shortDescription":"Артикул из перечня каркасных скоб.","description":"В анкете владельца N21BAB указан как каркасная скоба. Размеры, сечение проволоки, фасовка и совместимость с инструментом пока не подтверждены товарной этикеткой или техническим документом.","images":["assets/images/products/n21bab.jpg"],"price":null,"priceVisible":false,"currency":"RUB","availability":"unknown","orderMultiple":null,"comparisonGroup":"framing-staples","attributes":[{"name":"Тип скобы","key":"type","value":"Каркасная","unit":"","verification":"owner_confirmation","source":"Анкета владельца, Q19"},{"name":"Ширина спинки","key":"crown","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Длина ножки","key":"leg","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Сечение проволоки","key":"wire","value":null,"unit":"мм","verification":"missing","source":null},{"name":"Фасовка","key":"package","value":null,"unit":"шт.","verification":"missing","source":null}],"compatibility":[],"identity":{"status":"requires_verification","source":"Анкета владельца, Q19"},"published":true,"demo":true,"updatedAt":"2026-12-18","documents":[]}]</script>
+</body>
+</html>
