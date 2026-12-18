@@ -6,7 +6,14 @@
     all: 'Все товары', staples: 'Скобы', nails: 'Гвозди', pins: 'Штифты и шпильки', tools: 'Пневмоинструмент',
     spares: 'Запчасти и ремкомплекты', hoses: 'Шланги, трубки и фитинги', air: 'Подготовка воздуха', compressors: 'Компрессоры', packaging: 'Инструмент для упаковки', handtools: 'Ручной и электроинструмент', other: 'Другие расходники'
   };
-  const state = { products: [], category: 'all', query: '', sort: 'relevance', rows: [], rawSource: '', favorites: readStorage(STORAGE.favorites), compare: readStorage(STORAGE.compare), activeDialogProduct: null };
+  const state = { products: [], category: 'all', query: '', sort: 'relevance', rows: [], rawSource: '', favorites: readStorage(STORAGE.favorites), compare: readStorage(STORAGE.compare), activeDialogProduct: null, siteSettings: {}, pendingSend: null, heroIndex: 0, heroTimer: null };
+  const HERO_SLIDES = [
+    { image: 'assets/images/products/pse90eg-ring-nails.jpg', background: 'assets/images/hero/hero-ring-nails.jpg', alt: 'Оцинкованные кольцевые гвозди AirT PSE90EG', title: 'Кольцевые гвозди AirT', description: 'PSE90EG · 90 × 3,05 мм · упаковка 2 000 шт.' },
+    { image: 'assets/images/products/b06baap.jpg', background: 'assets/images/categories/staples.jpg', alt: 'Обивочные скобы AirT B06BAAP', title: 'Обивочные скобы', description: 'B06BAAP · параметры и совместимость уточняются' },
+    { image: 'assets/images/products/c06baap.jpg', background: 'assets/images/categories/staples.jpg', alt: 'Обивочные скобы AirT C06BAAP', title: 'Обивочные скобы', description: 'C06BAAP · точные размеры проверяются по маркировке' },
+    { image: 'assets/images/products/m17bab.jpg', background: 'assets/images/categories/staples.jpg', alt: 'Каркасные скобы AirT M17BAB', title: 'Каркасные скобы', description: 'M17BAB · параметры уточняются по товарной этикетке' },
+    { image: 'assets/images/products/n21bab.jpg', background: 'assets/images/categories/staples.jpg', alt: 'Каркасные скобы AirT N21BAB', title: 'Каркасные скобы', description: 'N21BAB · параметры уточняются по товарной этикетке' }
+  ];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -59,7 +66,8 @@
     $('#catalog-total').textContent = `В каталоге: ${published.length} ${plural(published.length,'позиция','позиции','позиций')}`;
     $('#count-all').textContent = published.length;
     Object.keys(categoryNames).filter(key => key !== 'all').forEach(key => {
-      const node = $(`#count-${key}`); if (node) node.textContent = published.filter(p => p.category === key).length;
+      const node = $(`#count-${key}`);
+      if(node){const amount=published.filter(p=>p.category===key).length;node.textContent=amount?`${amount} ${plural(amount,'позиция','позиции','позиций')}`:'Уточнить ассортимент';}
     });
   }
   function plural(number, one, few, many) {
@@ -73,7 +81,7 @@
     const products = visibleProducts();
     $('#active-filter').textContent = state.category === 'all' ? 'Все товары' : categoryNames[state.category];
     $('#clear-search').hidden = !state.query;
-    $$('.category-card').forEach(button => button.classList.toggle('is-active', button.dataset.category === state.category));
+    $$('[data-category]').forEach(button => button.classList.toggle('is-active', button.dataset.category === state.category));
     const grid = $('#product-grid');
     if (!products.length) {
       const categoryEmpty = state.category !== 'all' && !state.query;
@@ -106,6 +114,7 @@
   function renderAll() { renderCounts(); renderCatalog(); renderCounters(); }
   function applySiteSettings(settings) {
     if(!settings||typeof settings!=='object')return;
+    state.siteSettings = settings;
     if(settings.region)$('#contact-region').textContent=settings.region;
     if(settings.payment){$('#contact-payment').textContent=settings.payment;$('#delivery-payment').textContent=settings.payment;}
     if(settings.deliveryNote)$('#delivery-note').textContent=settings.deliveryNote;
@@ -118,11 +127,122 @@
     if(settings.address)addLine('Адрес',settings.address,null);
     if(settings.workingHours)addLine('Режим работы',settings.workingHours,null);
     $('#contact-placeholder').hidden=visible>0;
+    const actionHolder=$('#contact-action-links');
+    if(actionHolder){
+      actionHolder.replaceChildren();
+      const wa=String(settings.whatsappNumber||'').replace(/\D/g,'');
+      const orderEmail=String(settings.orderEmail||settings.email||'').trim();
+      if(wa && wa.length>=10 && wa.length<=15){const a=document.createElement('a');a.className='contact-action contact-action-whatsapp';a.href=`https://wa.me/${wa}`;a.target='_blank';a.rel='noopener noreferrer';a.textContent='WhatsApp';actionHolder.append(a);}
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(orderEmail)){const a=document.createElement('a');a.className='contact-action';a.href=`mailto:${orderEmail}`;a.textContent='Написать на email';actionHolder.append(a);}
+    }
     if(settings.privacyPolicyUrl){try{const url=new URL(settings.privacyPolicyUrl);if(url.protocol==='https:'){const link=$('#privacy-link');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{/* keep local policy link */}}
   }
   async function loadSiteSettings() {
     try{const response=await fetch('data/site.json',{cache:'no-store'});if(!response.ok)throw new Error('site.json unavailable');applySiteSettings(await response.json());}
     catch{const embedded=$('#initial-site');if(embedded){try{applySiteSettings(JSON.parse(embedded.textContent));}catch(error){console.error(error);}}}
+  }
+
+  function renderHeroSlide(index) {
+    const slide=HERO_SLIDES[index];
+    if(!slide)return;
+    state.heroIndex=index;
+    state.heroLoadToken=(state.heroLoadToken||0)+1;
+    const loadToken=state.heroLoadToken;
+    const image=$('#hero-slide-image');
+    const photo=$('.hero-photo');
+    image.classList.add('is-changing');
+    if(photo)photo.classList.add('is-changing');
+    const preload=new Image();
+    preload.onload=()=>{
+      if(loadToken!==state.heroLoadToken)return;
+      image.src=slide.image; image.alt=slide.alt;
+      if(photo){photo.style.backgroundImage=`url('${slide.background}')`;photo.classList.remove('is-changing');}
+      image.classList.remove('is-changing');
+      $('#hero-slide-title').textContent=slide.title;
+      $('#hero-slide-description').textContent=slide.description;
+      $('#hero-slide-counter').textContent=`${index+1} / ${HERO_SLIDES.length}`;
+      $$('#hero-dots [data-slide]').forEach(button=>{
+        const active=Number(button.dataset.slide)===index;
+        button.classList.toggle('is-active',active);
+        if(active)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+      });
+    };
+    preload.onerror=()=>{
+      if(loadToken!==state.heroLoadToken)return;
+      image.classList.remove('is-changing');if(photo)photo.classList.remove('is-changing');
+      toast('Не удалось загрузить фотографию слайда.');
+    };
+    preload.src=slide.image;
+  }
+  function startHeroCarousel() {
+    const carousel=$('#hero-carousel');
+    if(!carousel)return;
+    let hovered=false,focused=false;
+    const stop=()=>{if(state.heroTimer){clearInterval(state.heroTimer);state.heroTimer=null;}};
+    const start=()=>{
+      stop();
+      if(hovered||focused||window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return;
+      state.heroTimer=setInterval(()=>renderHeroSlide((state.heroIndex+1)%HERO_SLIDES.length),6500);
+    };
+    $('#hero-prev').addEventListener('click',()=>{renderHeroSlide((state.heroIndex+HERO_SLIDES.length-1)%HERO_SLIDES.length);start();});
+    $('#hero-next').addEventListener('click',()=>{renderHeroSlide((state.heroIndex+1)%HERO_SLIDES.length);start();});
+    $('#hero-dots').addEventListener('click',event=>{const dot=event.target.closest('[data-slide]');if(!dot)return;renderHeroSlide(Number(dot.dataset.slide));start();});
+    carousel.addEventListener('mouseenter',()=>{hovered=true;stop();});carousel.addEventListener('mouseleave',()=>{hovered=false;start();});
+    carousel.addEventListener('focusin',()=>{focused=true;stop();});carousel.addEventListener('focusout',event=>{if(!carousel.contains(event.relatedTarget)){focused=false;start();}});
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+    renderHeroSlide(0);start();
+  }
+
+  function downloadBlob(filename, blob) {
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  function mediaType(file) {
+    if(file.type && (file.type.startsWith('image/')||file.type.startsWith('video/')))return file.type;
+    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm'};
+    return types[ext]||'';
+  }
+  function openSendDialog(payload) {
+    const files=payload.files||[];payload.files=files;
+    if(files.some(file=>!mediaType(file))){toast('К заявке можно приложить только фотографии и видео.');return;}
+    if(files.reduce((sum,file)=>sum+file.size,0)>12*1024*1024){toast('Общий размер фото и видео не должен превышать 12 МБ.');return;}
+    state.pendingSend=payload;
+    const settings=state.siteSettings||{};
+    const wa=String(settings.whatsappNumber||'').replace(/\D/g,'');
+    const recipient=String(settings.orderEmail||settings.email||'').trim();
+    const waLink=$('#send-whatsapp');const mailLink=$('#send-gmail');
+    let message=payload.text;
+    if(message.length>2400){
+      const summary=payload.text.split('\n').filter(line=>/^(Дата:|Организация \/ имя:|Контакт:|Комментарий:|Всего строк:)/.test(line));
+      message=[payload.title,...summary,'','Подробный перечень, исходные строки и фотографии находятся в отдельном файле заявки. Я приложу его вручную.'].join('\n');
+    }
+    if(wa.length>=10&&wa.length<=15){waLink.href=`https://wa.me/${wa}?text=${encodeURIComponent(message)}`;waLink.removeAttribute('aria-disabled');waLink.classList.remove('is-disabled');waLink.hidden=false;}
+    else{waLink.href='#';waLink.setAttribute('aria-disabled','true');waLink.classList.add('is-disabled');waLink.hidden=false;}
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)){
+      const url=new URL('https://mail.google.com/mail/');url.searchParams.set('view','cm');url.searchParams.set('fs','1');url.searchParams.set('to',recipient);url.searchParams.set('su',`Запрос AirT — ${new Date().toLocaleDateString('ru-RU')}`);url.searchParams.set('body',message);
+      mailLink.href=url.href;mailLink.removeAttribute('aria-disabled');mailLink.classList.remove('is-disabled');mailLink.hidden=false;
+    }else{mailLink.href='#';mailLink.setAttribute('aria-disabled','true');mailLink.classList.add('is-disabled');mailLink.hidden=false;}
+    $('#send-summary').textContent=`${payload.title}. ${payload.files.length?`Прикреплено файлов: ${payload.files.length}.`:'Файлы не приложены.'} Выберите WhatsApp или Google Почту.`;
+    const missing=[];if(!(wa.length>=10&&wa.length<=15))missing.push('номер WhatsApp');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient))missing.push('адрес для получения заявок');
+    $('#send-channel-hint').textContent=missing.length?`Для включения ${missing.join(' и ')} владелец должен заполнить tools/site-settings.html. Ссылки не отправляют сообщение сами: в приложении нужно нажать «Отправить». Вложения через ссылку не передаются — скачайте файл заявки и приложите его вручную.`:'После открытия WhatsApp или Gmail проверьте текст и нажмите «Отправить». Файлы через ссылку не передаются: скачайте файл заявки и приложите его вручную.';
+    $('#send-choice-view').hidden=false;$('#send-opened-view').hidden=true;$('#send-thanks-view').hidden=true;
+    $('#send-dialog').showModal();
+  }
+  function sendOpened(channel) {
+    $('#send-choice-view').hidden=true;$('#send-opened-view').hidden=false;$('#send-thanks-view').hidden=true;
+    $('#send-opened-title').textContent=channel==='WhatsApp'?'Перейдите в WhatsApp':'Перейдите в Google Почту';
+    $('#send-opened-text').textContent=channel==='WhatsApp'?'Если чат открылся, проверьте получателя и текст, затем нажмите «Отправить». Файл заявки с фотографиями можно прикрепить к чату вручную.':'Если письмо открылось, проверьте адрес и текст, прикрепите скачанный файл заявки (если он нужен) и нажмите «Отправить». Сайт не может проверить результат во внешнем приложении.';
+  }
+  async function downloadPayloadPackage(payload) {
+    const files=payload.files||[];
+    const total=files.reduce((sum,file)=>sum+file.size,0);
+    if(files.some(file=>!file.type.startsWith('image/')&&!file.type.startsWith('video/')))throw new Error('В заявку можно добавить только фото и видео.');
+    if(total>12*1024*1024)throw new Error('Общий размер вложений не должен превышать 12 МБ.');
+    const media=await Promise.all(files.map(async file=>({name:file.name,type:mediaType(file),data:await readFileAsDataUrl(file)})));
+    const attachments=media.map(item=>item.type.startsWith('image/')?`<figure><img src="${item.data}" alt="${escapeHtmlAttribute(item.name)}"><figcaption>${escapeHtml(item.name)}</figcaption></figure>`:`<figure><video controls preload="metadata" src="${item.data}"></video><figcaption>${escapeHtml(item.name)}</figcaption></figure>`).join('');
+    const doc=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AirT — заявка</title><style>body{font:15px Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#202427}h1{color:#bd171f}pre{white-space:pre-wrap;line-height:1.55;background:#f4f4f2;padding:18px;border:1px solid #ddd;border-radius:8px}figure{display:inline-block;width:260px;max-width:45%;vertical-align:top;margin:12px 12px 12px 0}img,video{width:100%;height:auto;border-radius:6px;border:1px solid #ddd}figcaption{font-size:12px;color:#666;margin-top:6px}@media(max-width:600px){figure{max-width:100%;width:100%}}</style><h1>AirT · ${escapeHtml(payload.title)}</h1><pre>${escapeHtml(payload.text)}</pre>${media.length?'<h2>Приложенные материалы</h2>':''}${attachments}</html>`;
+    downloadBlob(payload.filename||'airt-request.html',new Blob([doc],{type:'text/html;charset=utf-8'}));
+    toast('Файл заявки подготовлен. При отправке приложите его в WhatsApp или письме.');
   }
 
   function addProductRequest(product) {
@@ -229,14 +349,7 @@
   function escapeHtmlAttribute(value) { return escapeHtml(String(value??'')).replace(/`/g,'&#96;'); }
   async function downloadRequestPackage() {
     if (!state.rows.length) return toast('Сначала добавьте позиции в запрос.');
-    const files=[...($('#request-photos').files||[])];
-    const total=files.reduce((sum,file)=>sum+file.size,0);
-    if(files.some(file=>!file.type.startsWith('image/')))return toast('Можно прикрепить только изображения.');
-    if(total>12*1024*1024)return toast('Общий размер фотографий не должен превышать 12 МБ.');
-    const images=await Promise.all(files.map(async file=>({name:file.name,data:await readFileAsDataUrl(file)})));
-    const text=requestText();
-    const html=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Запрос AirT</title><style>body{font:15px Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#202427}h1{color:#bd171f}pre{white-space:pre-wrap;line-height:1.55;background:#f4f4f2;padding:18px;border:1px solid #ddd;border-radius:8px}figure{display:inline-block;width:260px;vertical-align:top;margin:12px 12px 12px 0}img{width:100%;height:auto;border-radius:6px;border:1px solid #ddd}figcaption{font-size:12px;color:#666;margin-top:6px}</style><h1>AirT · Запрос клиента</h1><pre>${escapeHtml(text)}</pre>${images.length?'<h2>Приложенные изображения</h2>':''}${images.map(image=>`<figure><img src="${image.data}" alt="${escapeHtmlAttribute(image.name)}"><figcaption>${escapeHtml(image.name)}</figcaption></figure>`).join('')}</html>`;
-    const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='airt-request-with-photos.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);toast('Единый файл заявки с фотографиями скачан.');
+    await downloadPayloadPackage({title:'Запрос по списку',text:requestText(),files:[...($('#request-photos').files||[])],filename:'airt-request-with-photos.html'});
   }
 
   function downloadText(filename,text) {
@@ -263,13 +376,11 @@
     for(const [key,value] of fd.entries())if(key!=='attachments')lines.push(`${key}: ${String(value).trim()||'Не указано'}`);
     lines.push('','Возможность приёма / совместимость / стоимость / сроки подтверждаются отдельно.');
     const files=[...(form.querySelector('[name="attachments"]')?.files||[])];
-    if(files.some(file=>!file.type.startsWith('image/')&&!file.type.startsWith('video/')))return toast('Можно приложить только фото или видео.');
+    if(files.some(file=>!mediaType(file)))return toast('Можно приложить только фото или видео.');
     const total=files.reduce((sum,file)=>sum+file.size,0);if(total>12*1024*1024)return toast('Общий размер вложений не должен превышать 12 МБ.');
-    const media=await Promise.all(files.map(async file=>({name:file.name,type:file.type,data:await readFileAsDataUrl(file)})));
-    const attachments=media.map(item=>item.type.startsWith('image/')?`<figure><img src="${item.data}" alt="${escapeHtmlAttribute(item.name)}"><figcaption>${escapeHtml(item.name)}</figcaption></figure>`:`<figure><video controls preload="metadata" src="${item.data}"></video><figcaption>${escapeHtml(item.name)}</figcaption></figure>`).join('');
-    const html=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Запрос AirT</title><style>body{font:15px Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#202427}h1{color:#bd171f}pre{white-space:pre-wrap;line-height:1.55;background:#f4f4f2;padding:18px;border:1px solid #ddd;border-radius:8px}figure{display:inline-block;width:260px;vertical-align:top;margin:12px 12px 12px 0}img,video{width:100%;height:auto;border-radius:6px;border:1px solid #ddd}figcaption{font-size:12px;color:#666;margin-top:6px}</style><h1>AirT · Запрос клиента</h1><pre>${escapeHtml(lines.join('\n'))}</pre>${media.length?'<h2>Приложенные материалы</h2>':''}${attachments}</html>`;
-    const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='airt-request-with-media.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
-    toast('Файл запроса с вложениями скачан.');form.reset();form.closest('dialog')?.close();
+    const text=lines.join('\n');
+    openSendDialog({title,text,files,filename:'airt-individual-request.html'});
+    form.reset();form.closest('dialog')?.close();
   }
 
   async function loadData() {
@@ -300,6 +411,7 @@
   $('#clear-search').addEventListener('click',()=>{state.query='';$('#catalog-search').value='';$('#header-search').value='';renderCatalog();});
   $('#sort-select').addEventListener('change',e=>{state.sort=e.target.value;renderCatalog();});
   $('#category-grid').addEventListener('click',e=>{const btn=e.target.closest('[data-category]');if(!btn)return;state.category=btn.dataset.category;renderCatalog();});
+  $$('.category-chip').forEach(btn=>btn.addEventListener('click',()=>{state.category=btn.dataset.category;renderCatalog();$('#catalog').scrollIntoView({behavior:'smooth',block:'start'});}));
   $('#reset-filters').addEventListener('click',()=>{state.category='all';state.query='';state.sort='relevance';$('#catalog-search').value='';$('#header-search').value='';$('#sort-select').value='relevance';renderCatalog();});
 
   // Catalog cards
@@ -311,20 +423,53 @@
   $('#dock-clear').addEventListener('click',()=>{state.compare=[];saveStorage(STORAGE.compare,state.compare);renderAll();});
 
   // Quick order parser and editing
+  async function loadBulkFile(file) {
+    if(!file)return;
+    const extension=(file.name.split('.').pop()||'').toLowerCase();
+    if(!['csv','txt','tsv'].includes(extension))return toast('Поддерживаются CSV, TXT и TSV. XLSX сохраните из Excel как CSV UTF-8.');
+    if(file.size>5*1024*1024)return toast('Файл списка должен быть меньше 5 МБ.');
+    try{
+      const text=await file.text();
+      if(!text.trim())return toast('Выбранный файл пуст.');
+      $('#bulk-input').value=text;
+      $('#bulk-file-status').textContent=`Загружен файл: ${file.name} · ${(file.size/1024).toFixed(0)} КБ. Список разобран; проверьте количество строк.`;
+      parseBulkList();
+    }catch(error){toast('Не удалось прочитать файл. Сохраните его как CSV UTF-8 или TXT.');}
+  }
+  const bulkDrop=$('#bulk-file-drop');
+  bulkDrop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('#bulk-file').click();}});
+  bulkDrop.addEventListener('dragover',event=>{event.preventDefault();bulkDrop.classList.add('is-dragover');});
+  bulkDrop.addEventListener('dragleave',event=>{if(!bulkDrop.contains(event.relatedTarget))bulkDrop.classList.remove('is-dragover');});
+  bulkDrop.addEventListener('drop',event=>{event.preventDefault();bulkDrop.classList.remove('is-dragover');loadBulkFile(event.dataTransfer?.files?.[0]);});
+  $('#bulk-file').addEventListener('change',event=>{loadBulkFile(event.target.files?.[0]);event.target.value='';});
   $('#parse-list').addEventListener('click',parseBulkList);
   $('#clear-list').addEventListener('click',()=>{$('#bulk-input').value='';state.rows=[];state.rawSource='';renderOrderRows();});
   $('#parsed-rows').addEventListener('change',e=>{const input=e.target.closest('[data-field]');if(!input)return;const row=state.rows[Number(input.closest('[data-row-index]').dataset.rowIndex)];if(!row)return;if(input.dataset.field==='code')row.code=input.value;if(input.dataset.field==='quantity'){row.quantity=input.value;row.quantityRaw='';}refreshEditedRows();});
   $('#parsed-rows').addEventListener('click',e=>{const btn=e.target.closest('[data-action="delete-row"]');if(!btn)return;state.rows.splice(Number(btn.closest('[data-row-index]').dataset.rowIndex),1);renderOrderRows();});
   $('#download-request').addEventListener('click',()=>{downloadRequestPackage().catch(error=>toast(error.message||'Не удалось сформировать файл заявки.'));});
+  $('#send-request').addEventListener('click',()=>{
+    if(!state.rows.length)return toast('Сначала добавьте позиции в запрос.');
+    const contact=$('#customer-contact').value.trim();
+    if(!contact){toast('Укажите телефон или email для ответа.');$('#customer-contact').focus();return;}
+    openSendDialog({title:'Запрос по списку',text:requestText(),files:[...($('#request-photos').files||[])],filename:'airt-request-with-photos.html'});
+  });
   $('#copy-request').addEventListener('click',()=>{if(!state.rows.length)return toast('Сначала добавьте позиции в запрос.');copyText(requestText());});
+  $('#send-whatsapp').addEventListener('click',event=>{if(event.currentTarget.getAttribute('aria-disabled')==='true'){event.preventDefault();toast('Номер WhatsApp получателя ещё не настроен.');return;}sendOpened('WhatsApp');});
+  $('#send-gmail').addEventListener('click',event=>{if(event.currentTarget.getAttribute('aria-disabled')==='true'){event.preventDefault();toast('Адрес Google Почты получателя ещё не настроен.');return;}sendOpened('Gmail');});
+  $('#send-download-package').addEventListener('click',()=>{if(!state.pendingSend)return;downloadPayloadPackage(state.pendingSend).catch(error=>toast(error.message||'Не удалось подготовить файл.'));});
+  $('#send-copy-text').addEventListener('click',()=>{if(state.pendingSend)copyText(state.pendingSend.text);});
+  $('#send-mark-complete').addEventListener('click',()=>{$('#send-opened-view').hidden=true;$('#send-thanks-view').hidden=false;});
+  $('#send-back-to-options').addEventListener('click',()=>{$('#send-opened-view').hidden=true;$('#send-choice-view').hidden=false;});
   $('#request-photos').addEventListener('change',()=>{const files=[...$('#request-photos').files];$('#photo-help').textContent=files.length?`Выбрано файлов: ${files.length}; общий размер: ${(files.reduce((sum,f)=>sum+f.size,0)/1024/1024).toFixed(1)} МБ.`:'Можно приложить несколько изображений; они войдут в единый файл заявки.';});
 
   // Dialogs/forms
   document.addEventListener('click',e=>{const close=e.target.closest('[data-close-dialog]');if(close)close.closest('dialog')?.close();});
   $$('[data-open-dialog]').forEach(btn=>btn.addEventListener('click',()=>{$(`#${btn.dataset.openDialog}`).showModal();}));
   $$('[data-close-dialog]').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog')?.close()));
-  $('#compat-form').addEventListener('submit',e=>{e.preventDefault();makeFormFile(e.currentTarget,'ЗАПРОС НА ПРОВЕРКУ СОВМЕСТИМОСТИ AirT').catch(error=>toast(error.message||'Не удалось сформировать файл.'));});
-  $('#repair-form').addEventListener('submit',e=>{e.preventDefault();makeFormFile(e.currentTarget,'ПРЕДВАРИТЕЛЬНЫЙ ЗАПРОС НА РЕМОНТ AirT').catch(error=>toast(error.message||'Не удалось сформировать файл.'));});
+  $('#compat-form').addEventListener('submit',e=>{e.preventDefault();makeFormFile(e.currentTarget,'Запрос на проверку совместимости AirT').catch(error=>toast(error.message||'Не удалось сформировать запрос.'));});
+  $('#repair-form').addEventListener('submit',e=>{e.preventDefault();makeFormFile(e.currentTarget,'Предварительный запрос на ремонт AirT').catch(error=>toast(error.message||'Не удалось сформировать запрос.'));});
+  $('#task-form').addEventListener('submit',e=>{e.preventDefault();makeFormFile(e.currentTarget,'Индивидуальный запрос AirT').catch(error=>toast(error.message||'Не удалось сформировать запрос.'));});
   $('#current-year').textContent=new Date().getFullYear();
+  startHeroCarousel();
   loadData();
 })();

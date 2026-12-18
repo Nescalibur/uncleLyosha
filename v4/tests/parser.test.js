@@ -24,3 +24,16 @@ test('unknown code remains in the output',()=>{const row=parser.classify(parser.
 test('keeps duplicates as separate rows and flags second occurrence',()=>{const rows=parser.parseLines('PSE90EG 2\nPSE90EG 4',products);assert.equal(rows.length,2);assert.equal(rows[0].duplicate,true);assert.equal(rows[1].duplicateOccurrence,true);});
 test('keeps lines with missing quantity',()=>{const row=parser.parseLines('B06BAAP',products)[0];assert.equal(row.quantity,'');assert.match(row.label,/количество не указано/);});
 test('preserves comments following quantity',()=>{const row=parser.parseLine('PSE90EG 3 срочно');assert.equal(row.comment,'срочно');});
+
+test('skips a standard CSV header but keeps original line numbering',()=>{
+ const rows=parser.parseLines('Артикул;Количество;Комментарий\nPSE90EG;20;срочно',products);
+ assert.equal(rows.length,1);assert.equal(rows[0].lineNumber,2);assert.equal(rows[0].code,'PSE90EG');assert.equal(rows[0].quantity,'20');
+});
+test('preserves quoted semicolons and commas in comments',()=>{
+ const semi=parser.parseLine('B06BAAP;500;\"проверить размер; серия 80\"');
+ const comma=parser.parseLine('PSE90EG,20,\"для цеха, срочно\"');
+ assert.equal(semi.comment,'проверить размер; серия 80');assert.equal(comma.comment,'для цеха, срочно');
+});
+test('rejects comma-decimal quantity in a space-separated row',()=>{
+ const row=parser.parseLine('PSE90EG 2,5');assert.equal(row.code,'PSE90EG');assert.equal(row.quantityInvalid,true);assert.equal(row.quantity,'');
+});

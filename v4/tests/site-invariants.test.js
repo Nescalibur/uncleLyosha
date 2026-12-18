@@ -61,3 +61,54 @@ test('comparison returns missing values explicitly with their source',()=>{
 test('list dialog does not call showModal twice when already open',()=>{
  const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');assert.match(script,/const listDialog=\$\('#list-dialog'\);if\(!listDialog\.open\)listDialog\.showModal\(\);/);
 });
+
+test('hero uses a five-slide carousel with timed rotation and manual controls',()=>{
+ const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');
+ assert.match(html,/id="hero-carousel"/);assert.match(html,/id="hero-prev"/);assert.match(html,/id="hero-next"/);assert.match(html,/id="hero-dots"/);
+ assert.equal((script.match(/image: 'assets\/images\/products\//g)||[]).length,5);
+ assert.match(script,/setInterval\(\(\)=>renderHeroSlide\(/);assert.match(script,/6500/);
+ assert.match(script,/prefers-reduced-motion/);assert.match(script,/mouseenter/);assert.match(script,/visibilitychange/);
+});
+test('featured category images fill the whole category buttons',()=>{
+ const cards=[...html.matchAll(/<button class="category-card category-card-photo" data-category="([^"]+)"[\s\S]*?<img src="([^"]+)"/g)];
+ assert.equal(cards.length,4);for(const [,category,image] of cards){assert.ok(['staples','nails','pins','tools'].includes(category));assert.ok(fs.existsSync(path.join(root,image)));}
+ assert.match(fs.readFileSync(path.join(root,'assets/css/site.css'),'utf8'),/\.category-card-photo>img\{position:absolute;[^}]*object-fit:cover/);
+});
+test('audience segment block is removed and individual task has its own form',()=>{
+ assert.doesNotMatch(html,/Для кого/);assert.match(html,/id="task-dialog"/);assert.match(html,/id="task-form"/);
+ assert.match(html,/data-open-dialog="task-dialog"/);assert.doesNotMatch(html,/data-open-dialog="quick-order"/);
+});
+test('bulk list accepts drag and drop of CSV, TXT and TSV with keyboard fallback',()=>{
+ assert.match(html,/id="bulk-file-drop"[^>]*role="button"[^>]*tabindex="0"/);assert.match(html,/id="bulk-file" type="file" accept="\.csv,\.txt,\.tsv/);
+ const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');assert.match(script,/addEventListener\('drop'/);assert.match(script,/addEventListener\('keydown'/);assert.match(script,/\['csv','txt','tsv'\]/);
+});
+test('request sending prepares WhatsApp and Gmail links but does not claim delivery confirmation',()=>{
+ const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');
+ assert.match(script,/https:\/\/wa\.me\/\$\{wa\}\?text=/);assert.match(script,/https:\/\/mail\.google\.com\/mail/);
+ assert.match(script,/encodeURIComponent\(message\)/);assert.match(script,/whatsappNumber/);assert.match(script,/orderEmail/);
+ assert.match(html,/Сайт не получает подтверждение отправки/);assert.match(html,/Я отправил сообщение/);
+ assert.match(script,/customer-contact/);
+});
+test('owner settings include independent WhatsApp, order email and data-operator fields',()=>{
+ const settings=fs.readFileSync(path.join(root,'tools/site-settings.html'),'utf8');
+ for(const field of ['whatsappNumber','orderEmail','privacyOperator'])assert.match(settings,new RegExp(`name="${field}"`));
+});
+test('category image prompts cover all seven secondary category groups',()=>{
+ const prompts=fs.readFileSync(path.join(root,'docs/category-image-prompts.md'),'utf8');
+ for(const name of ['spares.jpg','hoses-fittings.jpg','air-preparation.jpg','compressors.jpg','packaging-tools.jpg','hand-tools.jpg','other-consumables.jpg'])assert.ok(prompts.includes(name));
+});
+test('owner information checklist has minimum and advanced sections',()=>{
+ const checklist=fs.readFileSync(path.join(root,'docs/owner-information-checklist.md'),'utf8');
+ assert.match(checklist,/Базовый минимум/);assert.match(checklist,/Продвинутый максимум/);
+});
+test('empty category counts ask to уточнить assortment instead of showing an empty zero',()=>{
+ const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');assert.match(script,/amount\?`\$\{amount\} \$\{plural\(amount/);assert.match(script,/Уточнить ассортимент/);
+});
+test('list send requires a reply contact and limits long prefilled messages',()=>{
+ const script=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8');
+ assert.match(script,/if\(!contact\)\{toast\('Укажите телефон или email для ответа\.'/);
+ assert.match(script,/message\.length>2400/);assert.match(script,/Подробный перечень, исходные строки и фотографии находятся в отдельном файле заявки/);
+});
+test('individual task form requires a reply contact',()=>{
+ const form=html.match(/<form id="task-form"[\s\S]*?<\/form>/)?.[0]||'';assert.match(form,/name="contact" required/);
+});

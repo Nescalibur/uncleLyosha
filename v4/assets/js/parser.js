@@ -13,13 +13,38 @@
   const isPositiveInt = value => /^\d+$/.test(String(value ?? '').trim()) && Number(value) > 0 && Number.isSafeInteger(Number(value));
   const isNumericToken = value => /^[-+]?\d+(?:[.,]\d+)?$/.test(String(value ?? '').trim());
 
+  function cleanCsvCell(value) {
+    const text=String(value ?? '').trim();
+    return text.length>=2 && text.startsWith('"') && text.endsWith('"')
+      ? text.slice(1,-1).replace(/""/g,'"').trim()
+      : text;
+  }
   function splitParts(text, delimiter) {
-    return String(text).split(delimiter).map(part => part.trim());
+    const source=String(text ?? '');
+    const separator=delimiter instanceof RegExp ? delimiter.source : String(delimiter);
+    const rows=[];let cell='';let quoted=false;
+    for(let i=0;i<source.length;i++){
+      const ch=source[i];
+      if(ch==='"'){
+        if(quoted && source[i+1]==='"'){cell+='"';i++;}
+        else quoted=!quoted;
+      }else if(!quoted && (separator==='\\t' ? ch==='\t' : ch===separator)){
+        rows.push(cell.trim());cell='';
+      }else cell+=ch;
+    }
+    rows.push(cell.trim());
+    return rows.map(cleanCsvCell);
+  }
+  function isHeaderLine(line) {
+    const value=String(line||'').replace(/^\uFEFF/,'').toLowerCase();
+    const hasCode=/(^|[\t;,|])\s*(артикул|sku|код(?:\s+товара)?|номенклатура)\s*($|[\t;,|])/i.test(value);
+    const hasQuantity=/(^|[\t;,|])\s*(количество|кол-?во|qty|quantity|шт(?:\.)?)\s*($|[\t;,|])/i.test(value);
+    return hasCode && hasQuantity;
   }
 
   function parseLine(raw, lineNumber = 1) {
     const source = String(raw ?? '');
-    const line = source.trim();
+    const line = source.replace(/^\uFEFF/,'').trim();
     if (!line) return null;
 
     let code = '';
@@ -44,19 +69,27 @@
     if (source.includes('\t')) {
       assign(splitParts(source, /\t/));
     } else if (/[;|]/.test(line)) {
-      assign(splitParts(line, /[;|]/));
+      const delimiter=line.includes(';')?';':'|';
+      assign(splitParts(line, delimiter));
     } else {
-      const comma = line.match(/^([^\s,;|]+)\s*,\s*([-+]?\d+(?:[.,]\d+)?)(?:\s*,\s*(.*))?$/);
-      const spaced = line.match(/^(\S+)\s+(?:[xх×]\s*)?([-+]?\d+(?:[.,]\d+)?)(?:\s+(.+))?$/i);
-      const match = comma || spaced;
-      if (match) {
-        code = match[1].trim();
-        quantityRaw = match[2].trim();
-        quantityInvalid = !isPositiveInt(quantityRaw);
-        quantity = quantityInvalid ? '' : String(Number(quantityRaw));
-        comment = String(match[3] ?? '').trim();
-      } else {
-        code = line;
+      const decimalSpaced = line.match(/^(\S+)\s+([-+]?\d+[.,]\d+)(?:\s+(.+))?$/i);
+      const commaParts=splitParts(line, ',');
+      const isCommaCsv=commaParts.length>=2 && /^\s*"?[^,"]+"?\s*,/.test(line);
+      if(decimalSpaced){
+        code=decimalSpaced[1].trim();quantityRaw=decimalSpaced[2].trim();quantityInvalid=!isPositiveInt(quantityRaw);quantity=quantityInvalid?'':String(Number(quantityRaw));comment=String(decimalSpaced[3]??'').trim();
+      }else if(isCommaCsv){
+        assign(commaParts);
+      }else{
+        const spaced = line.match(/^(\S+)\s+(?:[xх×]\s*)?([-+]?\d+(?:[.,]\d+)?)(?:\s+(.+))?$/i);
+        if (spaced) {
+          code = spaced[1].trim();
+          quantityRaw = spaced[2].trim();
+          quantityInvalid = !isPositiveInt(quantityRaw);
+          quantity = quantityInvalid ? '' : String(Number(quantityRaw));
+          comment = String(spaced[3] ?? '').trim();
+        } else {
+          code = line;
+        }
       }
     }
 
@@ -96,8 +129,11 @@
   }
 
   function parseLines(source, products = []) {
-    const lines = String(source ?? '').split(/\r?\n/);
-    const rows = lines.map((line, index) => parseLine(line, index + 1)).filter(Boolean).map(row => classify(row, products));
+    const lines = String(source ?? '').replace(/^\uFEFF/,'').split(/\r?\n/);
+    const firstNonEmpty=lines.findIndex(line=>line.trim());
+    const skipHeader=firstNonEmpty>=0 && isHeaderLine(lines[firstNonEmpty]);
+    const rows = lines.map((line, index) => ({line,index})).filter(item => item.index!==firstNonEmpty || !skipHeader)
+      .map(item => parseLine(item.line, item.index + 1)).filter(Boolean).map(row => classify(row, products));
     const seen = new Set();
     const counts = new Map();
     rows.forEach(row => {
@@ -113,6 +149,6 @@
     return rows;
   }
 
-  root.AirTParser = { KNOWN, normalize, isPositiveInt, parseLine, classify, parseLines };
+  root.AirTParser = { KNOWN, normalize, isPositiveInt, parseLine, classify, parseLines, isHeaderLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.AirTParser;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
