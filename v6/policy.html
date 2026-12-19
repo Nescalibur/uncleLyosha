@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17191b">
+  <title>AirT — порядок обработки обращений</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=6"><link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png?v=6"><link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/favicon-180.png?v=6">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>.policy-wrap{width:min(850px,calc(100% - 32px));margin:46px auto 72px}.policy-card{padding:30px;background:#fff;border:1px solid #e1e4e4;border-radius:12px}.policy-card h1{font-size:clamp(28px,4vw,40px);margin:0 0 16px}.policy-card h2{margin:28px 0 8px;font-size:19px}.policy-card p,.policy-card li{font-size:13px;line-height:1.75;color:#4f595e}.policy-warning{margin:18px 0;padding:14px 16px;background:#fff5e8;border-left:3px solid #c78a27;color:#684e27;font-size:12px;line-height:1.65}.policy-back{display:inline-flex;margin-top:22px;color:var(--red);font-weight:800;font-size:12px}</style>
+</head>
+<body>
+  <main class="policy-wrap">
+    <div class="policy-card">
+      <p class="eyebrow">AirT · ИНФОРМАЦИЯ</p>
+      <h1>Порядок обработки обращений</h1>
+      <div class="policy-warning" id="operator-warning">Сведения об операторе персональных данных ещё не заполнены. До публикации сайта для реальных обращений необходимо внести юридически корректные реквизиты оператора и утвердить политику.</div>
+      <p><b>Оператор:</b> <span id="operator-name">не указан</span>.</p>
+      <h2>Какие данные могут быть переданы</h2>
+      <p>При отправке обращения посетитель самостоятельно указывает телефон или email для ответа, при необходимости — организацию или имя, содержание запроса, перечень артикулов и количества. Посетитель также может приложить фотографии маркировки, товаров или неисправности и другие файлы, предусмотренные формой.</p>
+      <h2>Для чего используются данные</h2>
+      <p>Сведения используются для рассмотрения конкретного обращения, уточнения артикула, параметров и совместимости, подготовки ответа о цене и наличии, рассмотрения запроса на ремонт или консультацию, а также для обратной связи по указанному контакту.</p>
+      <h2>Передача обращения</h2>
+      <p>После подтверждения согласия сайт передаёт содержание обращения и выбранные вложения в службу обработки формы. В текущей тестовой конфигурации используется Google Apps Script и отправка на адрес электронной почты владельца. Эта схема требует отдельной юридической проверки до сбора персональных данных реальных клиентов, включая проверку применимых требований к локализации, трансграничной передаче, срокам хранения и поручению обработки.</p>
+      <h2>Как связаться по вопросу обращения</h2>
+      <p>Телефон: <span id="policy-phone">не указан</span><br>Email: <a id="policy-email" href="#">не указан</a></p>
+      <p class="policy-warning"><b>Статус страницы:</b> информационный проект текста. Он не заменяет утверждённую политику оператора и не подтверждает соответствие требованиям законодательства. Публичный приём реальных обращений следует включать только после внесения реквизитов оператора и юридической проверки.</p>
+      <a class="policy-back" href="index.html">← Вернуться на сайт AirT</a>
+    </div>
+  </main>
+<script>
+(async()=>{try{const base=new URL('data/site.json',document.baseURI);const response=await fetch(base,{cache:'no-store'});if(!response.ok)throw new Error();const config=await response.json();const operator=String(config.privacyOperator||'').trim();document.querySelector('#operator-name').textContent=operator||'не указан';document.querySelector('#operator-warning').hidden=Boolean(operator);document.querySelector('#policy-phone').textContent=config.phone||'не указан';const email=String(config.email||'').trim();const link=document.querySelector('#policy-email');if(email){link.textContent=email;link.href=`mailto:${email}`;}}catch(error){console.warn('Policy settings unavailable',error);}})();
+</script>
+</body>
+</html>
