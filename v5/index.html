@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="AirT — крепёж и пневмоинструмент для производства. Каталог скоб, гвоздей, штифтов и инструмента. Поиск по артикулу и запрос по списку.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AirT — крепёж и пневмоинструмент</title>
+  <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/parser.js"></script>
+  <script defer src="assets/js/catalog-core.js"></script>
+  <script defer src="assets/js/request-send.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>Крепёж и пневмоинструмент для производства</span>
+      <span id="topline-region">Москва · Доставка по России</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AirT — на главную">
+        <img src="assets/images/brand/airt-logo.png" alt="AirT" width="170" height="58">
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#quick-order">Запрос по списку</a>
+        <a href="#services">Подбор и ремонт</a>
+        <a href="#delivery">Оплата и доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <label class="header-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="header-search" type="search" placeholder="Артикул или название" aria-label="Поиск по каталогу">
+        </label>
+        <button class="header-tool" id="favorites-open" type="button" aria-label="Избранные товары">♡ <b id="favorites-count">0</b></button>
+        <button class="header-tool" id="compare-open" type="button" aria-label="Сравнение товаров">⇄ <b id="compare-count">0</b></button>
+        <button class="header-request" id="request-open" type="button">Мой запрос <b id="request-count">0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-fixed-photo" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span></span> AirT · КРЕПЁЖ И ИНСТРУМЕНТ</p>
+          <h1>Крепёж и инструмент<br><em>для производственных задач.</em></h1>
+          <p class="hero-intro">Подбор по артикулу, параметрам или модели инструмента. Запросы на одну позицию и на целый список — без потери исходных строк.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="#catalog">Открыть каталог <span aria-hidden="true">→</span></a>
+            <a class="button button-outline-light" href="#quick-order">Отправить список</a>
+          </div>
+          <div class="hero-points">
+            <span>Подбор по точной модели</span>
+            <span>Запрос цены и наличия</span>
+            <span>Работа с повторными заказами</span>
+          </div>
+        </div>
+
+        <section class="featured-carousel" id="featured-carousel" aria-label="Популярные товары AirT" aria-roledescription="карусель">
+          <div class="featured-heading"><span>Товары AirT</span><span id="featured-counter">1 / 5</span></div>
+          <div class="featured-image-wrap">
+            <img id="featured-image" src="assets/images/products/pse90eg-ring-nails.jpg" alt="Кольцевые гвозди AirT PSE90EG" width="640" height="420">
+          </div>
+          <div class="featured-caption" aria-live="polite">
+            <b id="featured-title">Гвозди кольцевые PSE90EG</b>
+            <span id="featured-description">90 × 3,05 мм · упаковка 2 000 шт.</span>
+          </div>
+          <div class="featured-controls">
+            <button type="button" id="featured-prev" aria-label="Предыдущий товар">‹</button>
+            <div class="featured-dots" id="featured-dots" aria-label="Выбрать товар">
+              <button type="button" class="is-active" data-slide="0" aria-label="Товар 1" aria-current="true"></button>
+              <button type="button" data-slide="1" aria-label="Товар 2"></button>
+              <button type="button" data-slide="2" aria-label="Товар 3"></button>
+              <button type="button" data-slide="3" aria-label="Товар 4"></button>
+              <button type="button" data-slide="4" aria-label="Товар 5"></button>
+            </div>
+            <button type="button" id="featured-next" aria-label="Следующий товар">›</button>
+            <button type="button" id="featured-rotation" class="rotation-toggle" aria-label="Приостановить смену изображений" aria-pressed="false">Ⅱ</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="catalog-section section" id="catalog">
+      <div class="container">
+        <div class="section-heading catalog-heading">
+          <div>
+            <p class="eyebrow">КАТАЛОГ</p>
+            <h2>Крепёж и оборудование</h2>
+            <p class="section-lead">Выберите группу или найдите товар по артикулу, серии и названию.</p>
+          </div>
+          <div class="catalog-total" id="catalog-total" role="status" aria-live="polite">Загрузка каталога…</div>
+        </div>
+
+        <div class="featured-categories" id="featured-categories" aria-label="Основные группы товаров">
+          <button class="category-card category-photo" type="button" data-category="staples" aria-label="Показать скобы">
+            <img src="assets/images/categories/staples.jpg" alt="Скобы для пневмостеплеров" loading="lazy">
+            <span class="category-overlay"></span>
+            <span class="category-card-copy"><b>Скобы</b><small id="count-staples">Загрузка</small></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-photo" type="button" data-category="nails" aria-label="Показать гвозди">
+            <img src="assets/images/categories/nails.jpg" alt="Гвозди для пневмоинструмента" loading="lazy">
+            <span class="category-overlay"></span>
+            <span class="category-card-copy"><b>Гвозди</b><small id="count-nails">Загрузка</small></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-photo" type="button" data-category="pins" aria-label="Показать штифты и шпильки">
+            <img src="assets/images/categories/pins.jpg" alt="Штифты и шпильки" loading="lazy">
+            <span class="category-overlay"></span>
+            <span class="category-card-copy"><b>Штифты и шпильки</b><small id="count-pins">Загрузка</small></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-photo" type="button" data-category="tools" aria-label="Показать пневмоинструмент">
+            <img src="assets/images/categories/tools.jpg" alt="Пневматический инструмент" loading="lazy">
+            <span class="category-overlay"></span>
+            <span class="category-card-copy"><b>Пневмоинструмент</b><small id="count-tools">Загрузка</small></span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="secondary-category-block">
+          <span class="secondary-label">Другие группы</span>
+          <div class="secondary-categories" id="secondary-categories">
+            <button type="button" data-category="spares">Запчасти и ремкомплекты <small id="count-spares">Загрузка</small></button>
+            <button type="button" data-category="hoses">Шланги и фитинги <small id="count-hoses">Загрузка</small></button>
+            <button type="button" data-category="air">Подготовка воздуха <small id="count-air">Загрузка</small></button>
+            <button type="button" data-category="compressors">Компрессоры <small id="count-compressors">Загрузка</small></button>
+            <button type="button" data-category="packaging">Упаковочный инструмент <small id="count-packaging">Загрузка</small></button>
+            <button type="button" data-category="handtools">Ручной и электроинструмент <small id="count-handtools">Загрузка</small></button>
+            <button type="button" data-category="other">Другие расходники <small id="count-other">Загрузка</small></button>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <button type="button" class="all-products-button is-active" id="category-all" data-category="all">Все товары <b id="count-all">…</b></button>
+          <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="Артикул, название, серия или модель инструмента"><button type="button" id="clear-search" aria-label="Очистить поиск" hidden>×</button></label>
+          <select id="sort-select" aria-label="Сортировка товаров"><option value="relevance">По релевантности</option><option value="sku">По артикулу</option><option value="title">По названию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select>
+        </div>
+        <div class="catalog-state-line"><span id="active-filter">Все товары</span><button type="button" id="reset-filters" hidden>Сбросить фильтры</button></div>
+        <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true">
+          <div class="catalog-loading"><span class="loading-spinner"></span><b>Загружаем каталог</b><small>Позиции появятся здесь автоматически.</small></div>
+        </div>
+        <div class="catalog-error" id="catalog-error" hidden role="alert"><b>Не удалось получить каталог</b><span id="catalog-error-text"></span><button type="button" class="button button-outline" id="catalog-retry">Повторить загрузку</button></div>
+      </div>
+    </section>
+
+    <section class="quick-order-section section" id="quick-order">
+      <div class="container quick-order-layout">
+        <div class="quick-order-intro">
+          <p class="eyebrow eyebrow-light">ЗАПРОС ПО СПИСКУ</p>
+          <h2>Есть длинный список?<br><em>Отправьте его целиком.</em></h2>
+          <p>Вставьте данные из Excel или перетащите файл. Повторные и неизвестные артикулы останутся в заявке — ничего не объединяется и не теряется.</p>
+          <div class="quick-order-points"><span>Исходные строки сохраняются</span><span>Повторы остаются отдельными</span><span>Неизвестные позиции не пропадают</span></div>
+        </div>
+        <div class="quick-order-workbench">
+          <label class="field-label" for="bulk-input">Список артикулов и количества</label>
+          <label class="bulk-drop" id="bulk-drop" for="bulk-file" tabindex="0" role="button" aria-controls="bulk-file">
+            <span class="bulk-drop-icon" aria-hidden="true">⇧</span>
+            <span><b>Перетащите файл сюда</b><small>или нажмите, чтобы выбрать CSV, TXT или TSV</small></span>
+            <input id="bulk-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values">
+          </label>
+          <p class="bulk-file-status" id="bulk-file-status" role="status" aria-live="polite">Таблицу Excel можно также скопировать и вставить прямо в поле.</p>
+          <textarea id="bulk-input" rows="7" spellcheck="false" placeholder="Артикул    Количество&#10;PSE90EG    20&#10;B06BAAP    500&#10;M17BAB     300"></textarea>
+          <div class="bulk-input-foot"><span>Одна позиция на строку</span><span>Количество — целое число</span></div>
+          <div class="bulk-actions"><button class="button button-red" id="parse-list" type="button">Разобрать список <span>→</span></button><button class="button button-quiet-light" id="clear-list" type="button">Очистить</button></div>
+          <div class="parsed-area" id="parsed-area" hidden>
+            <div class="parsed-heading"><div><h3>Проверьте распознанные позиции</h3><p>Артикул и количество можно исправить вручную.</p></div><b id="parsed-count"></b></div>
+            <div class="parsed-summary" id="parsed-summary"></div>
+            <div class="parsed-rows" id="parsed-rows"></div>
+            <label class="quick-note-label">Комментарий к заявке<textarea id="customer-note" rows="2" placeholder="Сроки, условия, дополнительные сведения"></textarea></label>
+            <label class="file-attach-label">Фотографии и маркировка<input id="request-photos" type="file" accept="image/*,video/*,application/pdf" multiple><small id="photo-help">Необязательно. До 6 файлов, общий размер до 8 МБ.</small></label>
+            <div class="quick-send-actions"><button class="button button-red" id="send-request" type="button">Перейти к отправке заявки <span>→</span></button><button class="button button-outline" id="copy-request" type="button">Скопировать список</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">ПОМОЩЬ С ПОДБОРОМ</p><h2>Нужна помощь со сложной задачей?</h2><p class="section-lead">Можно прислать модель инструмента, маркировку, фото крепежа или описание неисправности.</p></div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span><h3>Проверить совместимость</h3><p>Подбор крепежа по точной модели степлера или гвоздезабивателя.</p>
+            <button class="text-action" type="button" data-open-form="compat-form">Запросить проверку <span>→</span></button>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span><h3>Ремонт инструмента</h3><p>Укажите марку, модель и неисправность. Возможность приёма подтверждается отдельно.</p>
+            <button class="text-action" type="button" data-open-form="repair-form">Описать неисправность <span>→</span></button>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span><h3>Индивидуальная задача</h3><p>Опишите операцию, материал и ограничения. Артикул можно не знать.</p>
+            <button class="text-action" type="button" data-open-form="task-form">Описать задачу <span>→</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery-section section" id="delivery">
+      <div class="container delivery-layout">
+        <div><p class="eyebrow eyebrow-light">ОПЛАТА И ДОСТАВКА</p><h2>Условия поставки</h2></div>
+        <div class="delivery-details">
+          <div><b>Оплата</b><p id="delivery-payment">Безналичный расчёт по счёту организации.</p></div>
+          <div><b>Получение и доставка</b><p id="delivery-note">Самовывоз, курьер и транспортные компании; доставка по России. Сроки и стоимость уточняются по позиции.</p></div>
+          <div><b>Цены</b><p id="price-policy">Розничная цена — по запросу; оптовые условия согласуются по составу заказа.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="container contacts-layout">
+        <div><p class="eyebrow">КОНТАКТЫ</p><h2>Связаться с AirT</h2><p class="section-lead">Для точного ответа подготовьте артикул, модель инструмента или фотографию маркировки.</p></div>
+        <div class="contacts-card">
+          <div class="contact-row"><span>Регион</span><b id="contact-region">Москва</b></div>
+          <div class="contact-row" id="contact-address-row" hidden><span>Адрес</span><b id="contact-address"></b></div>
+          <div class="contact-row" id="contact-hours-row" hidden><span>Режим работы</span><b id="contact-hours"></b></div>
+          <div class="contact-links" id="contact-links"><span class="contact-loading">Загрузка контактов…</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><img src="assets/images/brand/airt-logo.png" alt="AirT" width="118"><span>Крепёж и пневмоинструмент для производственных задач.</span><a href="policy.html">Обработка персональных данных</a><small>© <span id="current-year"></span> AirT</small></div>
+  </footer>
+
+  <div class="compare-dock" id="compare-dock" hidden>
+    <div><b><span id="dock-count">0</span> товара выбрано</b><small>Сравниваются только позиции одной группы</small></div>
+    <button class="button button-red" id="dock-compare" type="button">Сравнить</button>
+    <button class="dock-clear" id="dock-clear" type="button">Очистить</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal modal-wide" id="product-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="product-dialog-content"></div></dialog>
+  <dialog class="modal modal-wide" id="compare-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="compare-dialog-content"></div></dialog>
+  <dialog class="modal modal-wide" id="list-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><div id="list-dialog-content"></div></dialog>
+
+  <dialog class="modal" id="compat-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><p class="eyebrow">ПРОВЕРКА СОВМЕСТИМОСТИ</p><h2>Подобрать крепёж к инструменту</h2><form id="compat-form" class="modal-form">
+    <label>Марка инструмента<input name="toolBrand" placeholder="Марка"></label><label>Точная модель <span class="required-mark">*</span><input name="toolModel" required placeholder="Маркировка с корпуса или шильдика"></label><label>Артикул или тип крепежа<input name="fastener" placeholder="Артикул, серия или размер"></label><label>Дополнительная информация<textarea name="note" rows="3" placeholder="Материал, задача, рабочие условия"></textarea></label><label>Фотографии или маркировка<input name="attachments" type="file" accept="image/*,application/pdf" multiple></label><button class="button button-red" type="submit">Продолжить к отправке <span>→</span></button>
+  </form></dialog>
+  <dialog class="modal" id="repair-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><p class="eyebrow">РЕМОНТ ИНСТРУМЕНТА</p><h2>Описать неисправность</h2><form id="repair-form" class="modal-form">
+    <label>Марка инструмента<input name="toolBrand" placeholder="Марка"></label><label>Модель <span class="required-mark">*</span><input name="toolModel" required placeholder="Точная модель"></label><label>Неисправность <span class="required-mark">*</span><textarea name="fault" required rows="4" placeholder="Что происходит при работе"></textarea></label><label>Фотографии или видео<input name="attachments" type="file" accept="image/*,video/*,application/pdf" multiple></label><button class="button button-red" type="submit">Продолжить к отправке <span>→</span></button>
+  </form><p class="form-note">Возможность приёма инструмента, стоимость и сроки подтверждаются отдельно.</p></dialog>
+  <dialog class="modal" id="task-dialog"><button class="modal-close" type="button" data-close-dialog aria-label="Закрыть">×</button><p class="eyebrow">ИНДИВИДУАЛЬНАЯ ЗАДАЧА</p><h2>Опишите, что требуется</h2><form id="task-form" class="modal-form">
+    <label>Что требуется?<select name="requestType"><option>Подобрать крепёж</option><option>Подобрать пневмоинструмент</option><option>Найти альтернативу другой марке</option><option>Запчасть или ремкомплект</option><option>Консультация по применению</option><option>Другая задача</option></select></label><label>Операция и материал<input name="operation" placeholder="Например: крепление фанеры к деревянному каркасу"></label><label>Известный артикул или серия<input name="article" placeholder="Если известны"></label><label>Модель инструмента<input name="toolModel" placeholder="Если известна"></label><label>Количество или объём работ<input name="quantity" placeholder="Например: 20 упаковок"></label><label>Подробности<textarea name="details" rows="4" placeholder="Размеры, материал, ограничения и другие важные условия"></textarea></label><label>Фотографии или маркировка<input name="attachments" type="file" accept="image/*,video/*,application/pdf" multiple></label><button class="button button-red" type="submit">Продолжить к отправке <span>→</span></button>
+  </form></dialog>
+
+  <dialog class="modal send-modal" id="send-dialog" aria-labelledby="send-title">
+    <button class="modal-close" id="send-close" type="button" aria-label="Закрыть">×</button>
+    <div id="send-view"><form id="send-form" class="send-view">
+      <div class="send-brand">AirT</div><p class="eyebrow">ЗАЯВКА</p><h2 id="send-title">Отправить заявку</h2><p class="modal-intro" id="send-summary">Проверьте контактные данные. После отправки заявка поступит владельцу AirT.</p>
+      <div class="send-fields"><label>Организация / имя<input id="send-organization" name="organization" maxlength="160" autocomplete="organization" placeholder="Необязательно"></label><label>Контакт для ответа <span class="required-mark">*</span><input id="send-contact" name="contact" maxlength="240" autocomplete="email" required placeholder="Телефон или email"></label></div>
+      <div class="send-attachments"><b>Вложения</b><p id="send-file-summary">Файлы не приложены.</p><label>Добавить файлы<input id="send-extra-files" type="file" accept="image/*,video/*,application/pdf" multiple><small>До 6 файлов, общий размер всех вложений — до 8 МБ.</small></label></div>
+      <label class="consent-row"><input id="send-consent" type="checkbox" required><span>Согласен на передачу указанных контактных данных и содержания заявки для ответа на обращение. <a href="policy.html" target="_blank" rel="noopener">Порядок обработки данных</a>.</span></label>
+      <label class="honeypot" aria-hidden="true">Оставьте поле пустым<input id="send-website" type="text" tabindex="-1" autocomplete="off"></label>
+      <p class="send-status" id="send-status" role="status" aria-live="polite"></p>
+      <button class="button button-red send-submit" id="send-submit" type="submit">Отправить заявку <span>→</span></button>
+      <p class="send-footnote">После отправки дождитесь подтверждения на этом экране. Открывать WhatsApp или почту не потребуется.</p>
+    </form></div>
+    <section class="send-success" id="send-success" hidden>
+      <div class="success-mark">✓</div><p class="eyebrow">ЗАЯВКА ПРИНЯТА</p><h2>Спасибо за обращение!</h2><p>Заявка передана владельцу AirT. Ответ поступит по указанному контакту.</p><div class="request-number">Номер заявки <b id="send-request-number"></b></div><button class="button button-red" id="send-success-done" type="button">Готово</button>
+    </section>
+  </dialog>
+
+  <script id="v5-build" type="application/json">{"version":"5.0.0","catalog":"data/products.json","settings":"data/site.json","sender":"assets/js/request-send.js","app":"assets/js/app.js"}</script>
+</body>
+</html>
